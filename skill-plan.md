@@ -1,63 +1,66 @@
-# BDP Translation Project — Skill Build Plan
+# Skill Build Plan
 
 ## Overview
 
-Before translating any content, we build the skills that will govern every translation session. Skills encode the project rules (register, glossary authority, gender alternation, Markdown preservation) so they don't need to be re-stated in conversation.
+Before translating any content, we build the skills that govern every translation session. Skills encode the project rules (register, glossary authority, Markdown preservation, output format) so they don't need to be re-stated in conversation. Skills are designed to be reusable across projects — project-specific configuration (glossary, register, gender rules) is passed in at invocation time, not baked into the skill.
 
 ---
 
 ## Skills to Build
 
-### 1. `bdp-ttrpg-translation`
+### 1. `rpg-translation`
 
-**Purpose:** The core translation pipeline. Orchestrates a multi-agent team to produce a reviewed, glossary-compliant EN→ES translation of a single BDP `.md` file.
+**Purpose:** Core translation pipeline. Orchestrates a multi-agent team to produce a reviewed, glossary-compliant translation of a single RPG Markdown file, from any source language to any target language.
+
+**Configurable per project:**
+- Source and target language
+- Path to the project's `GLOSSARY.md`
+- Path to the project's `translation-rules.md` (register, punctuation norms, gendered language scheme, banned forms)
+- Output format (default: side-by-side EN/ES markdown table)
 
 **Pipeline:**
-- Phase 0 (Lead): reads source file + GLOSSARY.md, builds structure manifest, flags any game terms missing from the glossary
-- Phase 1 (parallel): Translator (Sonnet) produces a side-by-side EN/ES table; Glossary Verifier (Sonnet) drafts proposals for any missing terms
+- Phase 0 (Lead): reads source file + project `GLOSSARY.md` + `translation-rules.md`, builds structure manifest, flags any game terms missing from the glossary
+- Phase 1 (parallel): Translator (Sonnet) produces side-by-side translation; Glossary Verifier (Sonnet) drafts proposals for any missing terms
 - Phase 1.5 (Lead pause): surfaces glossary proposals to user for approval before proceeding
-- Phase 2 (Reviewer, Opus): checks glossary compliance, gender consistency, castellano de España rules, structure preservation, omissions, fabrication, calques
+- Phase 2 (Reviewer, Opus): checks glossary compliance, register rules, structure preservation, omissions, fabrication, style
 - Phase 3 (Revision, Sonnet): applies reviewer feedback
-- Phase 4 (Lead): spot-checks, outputs final EN/ES table + session glossary summary
+- Phase 4 (Lead): spot-checks, outputs final translation + session glossary summary
 
 **References files bundled with the skill:**
-- `castellano-rules.md` — register rules, tú/vosotros, RAE punctuation, banned Latinamericanisms, anti-calque list
-- `gender-alternation.md` — Warden=la Guardiana (fixed), file-by-file alternation scheme, agreement cascade rules
-- `markdown-preservation.md` — Jekyll front matter keys stay English, no link/path changes, heading hierarchy rules, stat-block conventions
-- `glossary-integration.md` — GLOSSARY.md entry format, File register format, how to propose a new entry
+- `markdown-preservation.md` — Jekyll/Markdown structure rules (front matter, headings, links, stat blocks)
+- `glossary-integration.md` — GLOSSARY.md entry format, proposal protocol, File register format
 
-**Output:** Side-by-side EN/ES markdown table, ready for review.
+Project-specific rules (register, gender, punctuation) are loaded at runtime from the project's own `translation-rules.md` — they are not bundled into the skill.
+
+**Output:** Side-by-side source/translation markdown table, ready for review.
 
 ---
 
 ## Build Order
 
-1. **GLOSSARY.md** — Bootstrap the project glossary with the core BDP game terms before the translation skill exists, so Phase 0 has something to read on the first run. This is not a skill; it's a project file we populate manually in session.
-
-2. **`bdp-ttrpg-translation` skill** — Build the skill files (`SKILL.md` + 4 references). Once this exists, every translation session starts by invoking it.
+1. **Project `GLOSSARY.md`** — Bootstrap the active project's glossary with core game terms before the first translation run. Not a skill; created manually per project.
+2. **`rpg-translation` skill** — Build `SKILL.md` + 2 reference files. Once built, all translation sessions start by invoking it.
 
 ---
 
 ## What We Are NOT Building (yet)
 
-- CSV importer for community glossaries (Rolroyce Pathfinder, Mörk Borg) — add after GLOSSARY.md is populated
+- CSV importer for community glossaries — add after each project's `GLOSSARY.md` is populated
 - Evals (`evals/evals.json`) — add after the first real translation validates the pipeline
-- `.docx`/`.pdf` typesetting — the existing `translation-quality` skill handles that; BDP output is Markdown only
+- `.docx`/`.pdf` typesetting — the existing `translation-quality` skill handles that; RPG output here is Markdown only
 
 ---
 
 ## File Locations
 
 ```
-~/.claude/skills/bdp-ttrpg-translation/   ← skill (to build)
-    SKILL.md
-    references/
-        castellano-rules.md
-        gender-alternation.md
-        markdown-preservation.md
-        glossary-integration.md
+~/.claude/skills/rpg-translation/     ← skill (to build)
+  SKILL.md
+  references/
+    markdown-preservation.md
+    glossary-integration.md
 
-/Users/pfontani/Workspace/BDP_translation/
-    GLOSSARY.md                            ← project file (to create/populate)
-    skill-plan.md                          ← this file
+projects/<slug>/
+  GLOSSARY.md                         ← per-project (to create at project start)
+  translation-rules.md                ← per-project (already exists for bdp)
 ```

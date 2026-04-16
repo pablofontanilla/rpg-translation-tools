@@ -1,4 +1,4 @@
-# Project Progress
+# BDP — Project Progress
 
 ## Status: Skill Build Phase
 
@@ -10,10 +10,8 @@ We are building the tooling before translating any content. No SRD files have be
 
 ### Phase 0 — Tooling (current)
 
-- [ ] **Build `bdp-ttrpg-translation` skill** — multi-agent EN→ES pipeline with glossary integration, castellano de España rules, gender alternation, and Jekyll/Markdown preservation. See `skill-plan.md` for full spec.
-  - [ ] Write `~/.claude/skills/bdp-ttrpg-translation/SKILL.md`
-  - [ ] Write `references/castellano-rules.md`
-  - [ ] Write `references/gender-alternation.md`
+- [ ] **Build `rpg-translation` skill** — reusable multi-agent pipeline; project rules loaded from `translation-rules.md` at runtime. See root `skill-plan.md` for full spec.
+  - [ ] Write `~/.claude/skills/rpg-translation/SKILL.md`
   - [ ] Write `references/markdown-preservation.md`
   - [ ] Write `references/glossary-integration.md`
 - [ ] **Update `CLAUDE.md`** — add instructions for invoking the skill once it exists

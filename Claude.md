@@ -1,26 +1,32 @@
-# Block, Dodge, Parry v2 — Spanish Translation Project
+# RPG Translation Tools
 
-## What this project is
-Translating the BDP v2 SRD from English to Spanish (castellano de España). Output: a forked Jekyll site mirroring the Just the Docs structure. Source SRD lives in `Block-Dodge-Parry-SRD-2/`.
+## What this repo is
+Scaffolding, skills, and tooling for translating tabletop RPG systems. Built to be reused across projects. Each translation project lives in `projects/<slug>/` and shares a common skill set.
 
-## Current status
-See `PROGRESS.md` for the task list and what's done. We are currently in the **skill build phase** — no SRD content has been translated yet.
+## Structure
 
-## Key files
+```
+projects/<slug>/          One folder per translation project
+  translation-rules.md    Language, register, glossary, output format rules
+  PROGRESS.md             Task tracker for that project
+  GLOSSARY.md             Terminology (created at project start)
 
-| File | Purpose |
-|------|---------|
-| `PROGRESS.md` | Task tracker — check here first every session |
-| `GLOSSARY.md` | Authoritative terminology (not yet created) |
-| `skill-plan.md` | Plan for the skills we are building |
-| `context/translation-rules.md` | Full translation rules (register, glossary protocol, gendered language, output format) |
+skill-plan.md             Plan for the skills being built
+skills/                   Skill definitions (symlinked or copied to ~/.claude/skills/)
+```
 
-## How to work in this project
+## Active projects
 
-**Starting a session:** Read `PROGRESS.md` to orient yourself. If the current task is translation, read `context/translation-rules.md` and `GLOSSARY.md` before doing anything else.
+| Slug | Full name | Status |
+|------|-----------|--------|
+| `bdp` | Block, Dodge, Parry v2 → Spanish | skill build phase |
 
-**Translating a file:** Invoke the `bdp-ttrpg-translation` skill. Do not translate BDP markdown files without it. (Skill not yet built — see `PROGRESS.md`.)
+## Working in this repo
 
-**Updating the glossary:** Follow the proposal protocol in `context/translation-rules.md`. Never add an entry without user approval.
+**Starting a session:** Check the active project's `PROGRESS.md`. If translating, also read that project's `translation-rules.md` and `GLOSSARY.md`.
 
-**Updating this file:** Keep it short. Heavy detail goes in `context/` or task-specific files. Update only when the project's overall status or structure changes.
+**Translating a file:** Invoke the `rpg-translation` skill (not yet built — see `skill-plan.md`). Do not translate without it.
+
+**Adding a new project:** Create `projects/<slug>/` with `translation-rules.md` and `PROGRESS.md`. Add a row to the table above.
+
+**Updating this file:** Keep it short. Heavy detail belongs in `projects/<slug>/` files. Update only when the repo's overall structure or active project list changes.
