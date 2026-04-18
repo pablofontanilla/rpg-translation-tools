@@ -19,13 +19,13 @@ skills/                   Skill definitions (symlinked or copied to ~/.claude/sk
 
 | Slug | Full name | Status |
 |------|-----------|--------|
-| `bdp` | Block, Dodge, Parry v2 → Spanish | skill build phase |
+| `bdp` | Block, Dodge, Parry v2 → Spanish | ready to translate |
 
 ## Working in this repo
 
 **Starting a session:** Check the active project's `PROGRESS.md`. If translating, also read that project's `translation-rules.md` and `GLOSSARY.md`.
 
-**Translating a file:** Invoke the `rpg-translation` skill (not yet built — see `skill-plan.md`). Do not translate without it.
+**Translating a file:** Invoke the `rpg-translation` skill with the source file path, e.g. `/rpg-translation projects/bdp/source/combat.md`. Do not translate without it. The skill reads `translation-rules.md` and `GLOSSARY.md` at runtime — keep both current.
 
 **Adding a new project:** Create `projects/<slug>/` with `translation-rules.md` and `PROGRESS.md`. Add a row to the table above.
 

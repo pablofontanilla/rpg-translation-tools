@@ -18,9 +18,16 @@ Translating the Block, Dodge, Parry v2 SRD (CC-BY-SA 4.0, by Lars Huijbregts / D
 - When encountering a term already in the glossary, use it without re-justifying. If you believe an existing entry is wrong, flag it explicitly as a proposed revision — do not quietly deviate.
 - At the end of each translation session, output a summary of glossary additions and changes made.
 
+## Cairn alignment
+
+BDP is a Cairn derivative. The Cairn Spanish fan translation is the alignment target for shared mechanical vocabulary.
+
+- **Game mechanics inherited from Cairn** (ability scores, HP, Saves, and any other term BDP shares with Cairn's rule set): use the Cairn ES rendering by default, including longer multi-word forms. Brevity alone is not a reason to diverge.
+- **BDP-specific content** (chapter names, design principle headings, BDP-only mechanics, descriptive prose): make independent choices. Cairn ES is informative but not binding. The goal is for a reader who knows Cairn ES to recognise shared mechanical terms — not to encounter identical chapter names or principle headings.
+
 ## Terminology rules
 - Translate **all** game terms to Spanish equivalents — no English loanwords for mechanical vocabulary.
-- Preserve dice notation unchanged (d20, d6, 2d4) and keep ability-score abbreviations (STR/DEX/WIL) — but surface the Spanish full name (Fuerza/Destreza/Voluntad) on first use per page.
+- Preserve dice notation unchanged (d20, d6, 2d4). Hispanicise ability-score abbreviations: **STR → FUE**, **DEX → DES**, **WIL → VOL**. Surface the full Spanish name on first use per page (*Fuerza (FUE)*, *Destreza (DES)*, *Voluntad (VOL)*), then use the abbreviation thereafter.
 - Capitalised game terms in the source (Block, Save, Fatigue, Warden) stay capitalised in Spanish per their glossary entries.
 
 ## Gendered language
