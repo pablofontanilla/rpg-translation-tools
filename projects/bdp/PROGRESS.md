@@ -7,12 +7,10 @@
 **Last session (2026-04-19):** Re-translated `rules.md` (nav_order 3, masc.). All mechanical glossary entries already in place. New fictional content translated inline: Watch → *Guardia* (added to glossary), 6 disease names, 9 wildcrafting recipe names, wound compound types (Quemaduras/Envenenamiento/Congelación Leves), herb names, Araña Nocturna. 0 critical, 0 major, 2 minor (fixed). Output saved to `projects/bdp/output/rules.md`.
 
 **Next session — start here:**
-1. Translate **`combat.md`** (nav_order 4, fem.) via `/rpg-translation projects/bdp/source/combat.md`.
-2. Then continue in `nav_order` sequence. One file per session.
-3. Watch → *Guardia* resolved and committed to glossary this session.
+1. Translate **`character-creation.md`** (nav_order 5, masc.) via `/rpg-translation projects/bdp/source/character-creation.md`.
+2. Continue in `nav_order` sequence. One file per session.
 
-**Translation-time reminders** (don't lose these when Phase B begins):
-- `combat.md:180` heading "Stunts & Maneuvers: Performing Gambits" → reword the gloss with synonyms (e.g. *Lances y proezas: realizar Maniobras*) since *Maniobras* is now the term for Gambits.
+**Translation-time reminders:**
 - `dungeons.md` Flux Space paragraph → cut entirely, do not translate.
 - Any new TBD term hit during translation → propose-then-approve via the existing protocol; many TBDs in `GLOSSARY.md` (Conditions, Damage Types, Wound Severity, Weapon Properties, Armor, etc.) are deliberately deferred to per-file work.
 
@@ -56,7 +54,7 @@ Files to translate, in `nav_order` sequence:
 | introduction.md | 1 | masc. | complete — output saved (2026-04-19) |
 | basic-principles.md | 2 | fem. | complete — output saved (2026-04-19) |
 | rules.md | 3 | masc. | complete — output saved (2026-04-19) [re-run] |
-| combat.md | 4 | fem. | glossary done; output lost — re-translate |
+| combat.md | 4 | fem. | complete — output saved (2026-04-19) |
 | character-creation.md | 5 | masc. | glossary done; output lost — re-translate |
 | character-improvement.md | 6 | fem. | not started |
 | careers-skills.md | 7 | masc. | not started |
@@ -109,4 +107,5 @@ Gender column will be filled in during Phase A (all at once, from nav_order pari
 | 2026-04-19 | `index.md` re-run (output file was never saved in the 2026-04-18 session). Full pipeline: 0 critical, 0 major, 5 minor (all stylistic, none actioned). Output saved to `projects/bdp/output/index.md`. |
 | 2026-04-19 | `introduction.md` re-translated (Phase B, 2/21 saved). Gender: masculine. 5 new glossary entries: *Combate* (Combat chapter); *Armas* (Weapon/Weapons chapter shorthand for `weapons-armor-gear.md`, full title TBD); *Mazmorras* (Dungeons chapter); *Creación de Personaje* (Character Creation chapter); *Directora de Juego/Maestra de Mazmorras* (parenthetical gloss of Warden, feminine forms). 0 critical, 1 major fixed (removed "de la comunidad" addition from feedback phrase), 1 minor fixed ("cualquier otra cosa" → "cualquier cosa"). |
 | 2026-04-19 | `character-creation.md` translated (Phase B, 6/21). Gender: masculine. 27 new glossary entries approved and committed: *Suerte* (Luck — Die of Fate had reserved this slot); *Especie Fantástica* (Fantasy Species); *Resistente/Arcano/Astuto/Adaptable* (species abilities — Adaptable kept as valid Spanish cognate per user); *Enclenque/Recio/Torpe/Hábil/Indisciplinado/Resuelto* (ability score descriptors — Tough split into Resistente species vs Recio stat); *Voluminoso/Mochila* (Bulky/Backpack); *Especialización en Tipo de Daño / Especialización en Habilidad de Arma* (proficiency pair, avoiding D&D-coded competencia); *Habilidad de Oficio* (Career Skill); *Mozo/Joven/Adulto/Maduro/Anciano* (age tiers — switched from experience-vocabulary to pure age vocabulary after iteration; progression reflects Spanish life stages); *Contundente/Perforante/Cortante* (damage types, community standard); *Sangrado X/Aturdimiento X* (Bleed/Shock tags — Aturdimiento names the mechanical effect, Descarga reserved for magic.md elemental Shock). One placeholder remains: `[MISSING: Brutal]` (TBD). Reviewer: 18 critical (all placeholder fills), 0 structural issues, 0 fabrication, 0 omissions. |
+| 2026-04-19 | `combat.md` re-translated (Phase B, 5/21 saved). Gender: feminine. 6 new glossary entries: *Iniciativa* (Initiative — community standard, cross-file); heading *Artimañas y proezas: realizar Maniobras* (Stunts & Maneuvers — *artimañas* over *lances*, user: lance too Renaissance); *Combate sin armas / Ataques sin armas* (Unarmed Combat/attacks); *Trifulca/Trifulcas* (Brawls — user preferred over *riña* for personality); *Sacrificio de equipo* (Sacrificing Gear — noun, no article). 4 critical fixed (2 voseo → tuteo in Example of Play; 2 *un PJ* masculine corrections), 13 major fixed (placeholder fills + register + gender agreement), 2 minor fixed (*PNJ racionales*, *Fenris carga*). 1 spot-check fix: *retrocedes* (Narvi singular). |
 | 2026-04-19 | `rules.md` re-translated (Phase B, 4/21 saved). Gender: masculine. All mechanical glossary entries already in GLOSSARY.md from prior session. New fictional content resolved inline: *Guardia* (Watch — TBD resolved, added to glossary); 6 disease names (*Suspiro del Pantano, Plaga Rompehuesos, Temblores de Garrapata, Podredumbre Sombría, Fiebre de la Niebla Mental, Desesperación del Alma*); 9 recipe names; wound compound types (*Quemaduras/Envenenamiento/Congelación Leves*); herb names (*Capucha de Santo, Viña de Fuego, Hoja de Plata, Dedalera*); *Araña Nocturna* (Night Spider). 0 critical, 0 major, 2 minor fixed ("duran" → "dura" for RAE agreement; "escalar se le da mejor" → "escalar le resulta más fácil"). |
