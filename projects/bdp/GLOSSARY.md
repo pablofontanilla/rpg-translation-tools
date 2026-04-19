@@ -219,7 +219,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Wilderness Action | — TBD — | | | |
 | Wilderness Event | — TBD — | | | |
 | Wilderness (section name) | Tierras Salvajes | El Exterior (rejected: too abstract); Páramos / Tierras Baldías (rejected: implies barren/bleak — BDP wilderness is not exclusively so) | fem. plural | Capitalised as section/chapter name: *las Tierras Salvajes*. Applies to `wilderness.md` chapter title and all cross-file section references. |
-| Watch | — TBD — | | | Time unit during travel |
+| Watch | Guardia | Turno de guardia (rejected: wordier); Período (rejected: clinical) | fem. sing. | Capitalised as time unit: *la Guardia*. Plural: *Guardias*. Cairn ES aligned (4-hour travel period). Multi-file: rules.md, wilderness.md. |
 | Die of Fate | Dado del Destino | Dado de la Suerte (rejected: collides with Luck attribute *Suerte*); Dado del Azar (rejected: clinical) | masc. sing. | Capitalised: *el Dado del Destino*. Appears in rules.md and character-creation.md. |
 | Complex Task | Tarea Compleja | Empresa Compleja (rejected: "empresa" can read as "business"); Tarea Elaborada (rejected: "elaborate" ≠ "complex") | fem. sing. | Capitalised as system name: *la Tarea Compleja*. Plural: *Tareas Complejas*. |
 | Time, Gear & Skill | Tiempo, Equipo y Habilidad | Tiempo, Material y Pericia (rejected: "Pericia" valid but "Habilidad" aligns with Skills chapter); Tiempo, Equipamiento y Destreza (rejected: Destreza locked for DEX) | masc. sing. (as framework name) | Capitalised as framework name: *el marco de Tiempo, Equipo y Habilidad*. Fixed phrase; treat as proper noun. |
