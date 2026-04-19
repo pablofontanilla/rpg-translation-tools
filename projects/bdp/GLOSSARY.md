@@ -17,6 +17,9 @@ Single source of truth for terminology. Entries added and approved per-session f
 | Weapon / Weapons (chapter shorthand) | Armas | — | fem. plural | Short chapter reference for `weapons-armor-gear.md`. Full chapter title TBD at translation time. Capitalised as section reference: *Armas*. |
 | Dungeons (chapter name) | Mazmorras | — | fem. plural (sing. *Mazmorra*) | Chapter name for `dungeons.md`. Capitalised section ref: *Mazmorras*. Lowercase as common noun: *mazmorra*. |
 | Character Creation (chapter name) | Creación de Personaje | — | fem. sing. | Chapter name for `character-creation.md`. Capitalised: *Creación de Personaje*. |
+| Backgrounds (section heading) | Trasfondos | Antecedentes (rejected: bureaucratic register); Orígenes (rejected: collision risk) | masc. plural (sing. *Trasfondo*) | Capitalised as section heading component: *Trasfondos*. Full heading: *## Nombre, Oficios y Trasfondos*. Potentially cross-file if other files reference this section. |
+| Preferred Weapon (section heading) | Arma Predilecta | Arma Favorita (valid but less idiomatic); Arma de Elección (rejected: circumlocution) | fem. sing. | Section heading in character-creation.md. Capitalised: *Arma Predilecta*. |
+| Starting Gear (section heading) | Equipo Inicial | Equipo de Inicio (rejected: redundant preposition); Equipamiento Inicial (rejected: longer) | masc. sing. | Section heading in character-creation.md. Capitalised: *Equipo Inicial*. |
 
 ### Core Mechanics
 
@@ -127,7 +130,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Slow | Lento/a | Pesada (rejected: collision with Armadura Pesada — both appear in the same Block rule sentence); Tosca (rejected: shifts to handling quality) | masc./fem. adjective | Capitalised. *arma Lenta (d10)*. Block rule: "arma **Lenta** mientras se lleva **Armadura Pesada**" — coexist cleanly. |
 | Slow (d10) | Lenta (d10) | — | fem. (agreeing with *arma*) | Shorthand form. Keep *(d10)*. |
 | Reach | Alcance | Largo alcance (rejected: unnecessary adjective); Extensión (rejected: no RPG precedent) | masc. sing. | Capitalised: *Alcance*. Standard phrase: "armas con **Alcance**". Community standard (D&D ES, Pathfinder ES). Initiative order: "armas con **Alcance** antes que armas Lentas (d10)." |
-| Brutal X | — TBD — | | | X is numeric; keep the X |
+| Brutal X | Brutal (X) | Impacto Brutal (rejected: too long); Golpe Brutal (rejected: Golpe rejected in Attack entry) | invariable adjective as nominal tag | Capitalised as weapon tag: *Brutal (X)*. Example: *Brutal (3)*. Invariable — no gender inflection. Set: *Sangrado (X) / Brutal (X) / Aturdimiento (X)*. Cross-file: weapons-armor-gear.md, careers-skills.md. |
 | Counter X | Contra (X) | Contraataque (rejected: reserved for Fight Back); Rebote / Contragolpe (rejected: less idiomatic than the fencing term) | fem. sing. (*la Contra*) | Spanish fencing term; X is numeric, keep the X; e.g. *Daga de Parada — Contra (1)* |
 | Heavy X | — TBD — | | | X is numeric; keep the X |
 | Push X | — TBD — | | | X is numeric; keep the X |
@@ -138,6 +141,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Lightweight | — TBD — | | | Weapon property |
 | Damage Type Proficiency | Especialización en Tipo de Daño | Competencia con Tipo de Daño (rejected: D&D 5e ES coded); Dominio de Tipo de Daño (valid fallback) | fem. sing. | Capitalised as named character ability: *Especialización en Tipo de Daño*. Avoids D&D-coded *competencia*. Cross-file: careers-skills.md. |
 | Weapon Skill Proficiency | Especialización en Habilidad de Arma | Dominio de Habilidad de Arma (rejected: introduces second term for proficiency); Pericia con Arma (rejected: loses explicit Habilidad link) | fem. sing. | Capitalised: *Especialización en Habilidad de Arma*. Parallel to *Especialización en Tipo de Daño*. Uses approved *Habilidad* as component. Cross-file: weapons-armor-gear.md. |
+| Weapon Skills (section reference) | Habilidades de Arma | Habilidades con Armas (rejected: wrong preposition, inconsistent with existing entry); Destrezas de Arma (rejected: Destreza locked for DEX) | fem. plural (sing. *Habilidad de Arma*) | Capitalised as section/chapter reference: *Habilidades de Arma*. Link text: `[Habilidades de Arma](/weapons-armor-gear#weapon-skills)`. Cross-file: weapons-armor-gear.md. |
 
 ### Armor
 
@@ -278,6 +282,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Carrying capacity | — TBD — | | | |
 | Backpack | Mochila | Zurrón (rejected: shepherd's bag, misleading mechanics); Morral (rejected: military register, less recognised) | fem. sing. | Capitalised as gear item: *Mochila*. Cairn ES aligned. Cross-file: weapons-armor-gear.md. |
 | Waterskin | Odre | Cantimplora (rejected: modern canteen register, anachronistic); Pellejo de agua (rejected: archaic/peasant register) | masc. sing. | Capitalised as gear item: *Odre*. Plural: *Odres*. Five-file term: rules.md, weapons-armor-gear.md, character-creation.md, wilderness.md, magic.md. |
+| Rations | Raciones | Víveres (rejected: literary register); Provisiones (rejected: loses fixed-quantity connotation) | fem. plural (sing. *Ración*) | Capitalised as gear item: *Raciones*. In-list: *Tres días de Raciones (1 hueco)*. Cairn ES–aligned. Cross-file: wilderness.md, rules.md. |
 
 ### Character Advancement
 
