@@ -13,6 +13,10 @@ Single source of truth for terminology. Entries added and approved per-session f
 | Block, Dodge, Parry (work title) | Bloqueo, Esquiva, Parada | Keep English "Block, Dodge, Parry" (rejected: breaks consistency with body text where the three mechanical terms are already Bloqueo/Esquiva/Parada — Parry entry anticipates this as "the BDP title set") | proper noun (three-term list) | Translated work title. Use throughout: front-matter `title:`, H1, H2 headings, prose. First mention per page in license/attribution context: parenthetically include the English original — *Bloqueo, Esquiva, Parada (Block, Dodge, Parry)* — for attribution clarity. Permalink stays as-is. |
 | Systems Reference Document | Documento de Referencia del Sistema | Documento de Referencia (rejected: drops "del Sistema", loses precision); SRD untranslated as full phrase (rejected: community uses full Spanish phrase, reserves the English-letter form for the acronym only) | masc. sing. | Capitalised as proper-noun document name: *el Documento de Referencia del Sistema*. **First mention per page: full phrase with *(SRD)* parenthetical; subsequent mentions use the abbreviation *SRD*.** Mirrors the ability-score pattern (Fuerza (FUE), then FUE). |
 | SRD | SRD | DRS (rejected: not in use in the Spanish TTRPG community; confuses readers who recognise "SRD") | masc. sing. invariable | Publishing/format label functioning as a proper-noun acronym; kept untranslated per community standard. Hispanicise-abbreviations rule targets mechanical abbreviations (STR, WIL, HP), not product-category labels. *el SRD*. |
+| Combat (chapter name) | Combate | — | masc. sing. | Chapter name for `combat.md`. Capitalised as section reference: *Combate*. |
+| Weapon / Weapons (chapter shorthand) | Armas | — | fem. plural | Short chapter reference for `weapons-armor-gear.md`. Full chapter title TBD at translation time. Capitalised as section reference: *Armas*. |
+| Dungeons (chapter name) | Mazmorras | — | fem. plural (sing. *Mazmorra*) | Chapter name for `dungeons.md`. Capitalised section ref: *Mazmorras*. Lowercase as common noun: *mazmorra*. |
+| Character Creation (chapter name) | Creación de Personaje | — | fem. sing. | Chapter name for `character-creation.md`. Capitalised: *Creación de Personaje*. |
 
 ### Core Mechanics
 
@@ -298,6 +302,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Pack/squad tactics | — TBD — | | | |
 | Special attacks | Ataques Especiales | Ataques Mágicos (rejected: too narrow — source includes elemental energy etc.); Ataques Sobrenaturales (rejected: horror register) | masc. plural | Capitalised: *Ataques Especiales*. Fills both combat.md slot and Monster Properties TBD slot. "magic, elemental energy, etc." |
 | Warden | la Guardiana | Guardián (rejected: translation-rules.md fixes Warden as feminine throughout) | fem. sing. | Always feminine per translation-rules.md; capitalised proper noun |
+| Game-/Dungeon Master | Directora de Juego/Maestra de Mazmorras | — | fem. sing. | Parenthetical gloss of Warden only; follows Warden's fixed feminine gender. *Directora de Juego* = Game Master; *Maestra de Mazmorras* = Dungeon Master. |
 
 ### Player and NPC Terms
 

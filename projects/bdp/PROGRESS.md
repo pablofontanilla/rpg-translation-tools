@@ -1,12 +1,15 @@
 # BDP — Project Progress
 
-## Status: Phase B in progress (6/21 files complete)
+## Status: Phase B in progress (2/21 files saved)
 
-**Last session (2026-04-19):** Translated `character-creation.md` via `/rpg-translation`. 27 new glossary entries approved and committed (see Decisions Log). One placeholder remaining: `[MISSING: Brutal]` (TBD). Final side-by-side at `/tmp/rpg-translation-workspace/final-translation.md`.
+**Note (2026-04-19):** Output files were not saved in prior sessions. All previous translations were completed but lost. Only `index.md` has a confirmed saved output. Glossary work from those sessions was committed and is intact — all GLOSSARY.md entries and Decisions Log entries are valid.
+
+**Last session (2026-04-19):** Re-translated `basic-principles.md` (nav_order 2, fem.). No new glossary entries needed — all design principle headings and game terms already in glossary. 0 critical, 0 major, 0 minor. Output saved to `projects/bdp/output/basic-principles.md`. nav_order discrepancy: source file has nav_order 3, File Register shows 2 (same +1 offset as introduction.md).
 
 **Next session — start here:**
-1. Continue **Phase B** with `character-improvement.md` via `/rpg-translation projects/bdp/source/character-improvement.md` (nav_order 6, fem.), then proceed in `nav_order` sequence. One file per session.
-2. Resolve **Watch** (time unit) before starting `wilderness.md`.
+1. Re-translate **`rules.md`** (nav_order 3, masc.) via `/rpg-translation projects/bdp/source/rules.md`.
+2. Then continue in `nav_order` sequence. One file per session.
+3. Resolve **Watch** (time unit) before starting `wilderness.md`.
 
 **Translation-time reminders** (don't lose these when Phase B begins):
 - `combat.md:180` heading "Stunts & Maneuvers: Performing Gambits" → reword the gloss with synonyms (e.g. *Lances y proezas: realizar Maniobras*) since *Maniobras* is now the term for Gambits.
@@ -43,18 +46,18 @@ Full plan: `~/.claude/plans/let-s-plan-the-translation-toasty-barto.md`.
 - [x] Commit approved entries to `GLOSSARY.md` (all five batches committed; FD/DF row added mirroring MD/DM)
 - [x] Fill File register with gender assignments for all 21 files (odd nav_order → masc, even → fem; `index.md` → —)
 
-### Phase B — Translation (not started)
+### Phase B — Translation (in progress)
 
 Files to translate, in `nav_order` sequence:
 
 | File | nav_order | Gender | Status |
 |------|-----------|--------|--------|
-| index.md | — | — | complete (2026-04-18) |
-| introduction.md | 1 | masc. | complete (2026-04-18) |
-| basic-principles.md | 2 | fem. | complete (2026-04-18) |
-| rules.md | 3 | masc. | complete (2026-04-18) |
-| combat.md | 4 | fem. | complete (2026-04-18) |
-| character-creation.md | 5 | masc. | complete (2026-04-19) |
+| index.md | — | — | complete — output saved (2026-04-19) |
+| introduction.md | 1 | masc. | complete — output saved (2026-04-19) |
+| basic-principles.md | 2 | fem. | complete — output saved (2026-04-19) |
+| rules.md | 3 | masc. | glossary done; output lost — re-translate |
+| combat.md | 4 | fem. | glossary done; output lost — re-translate |
+| character-creation.md | 5 | masc. | glossary done; output lost — re-translate |
 | character-improvement.md | 6 | fem. | not started |
 | careers-skills.md | 7 | masc. | not started |
 | weapons-armor-gear.md | 8 | fem. | not started |
@@ -104,4 +107,5 @@ Gender column will be filled in during Phase A (all at once, from nav_order pari
 | 2026-04-18 | `rules.md` translated (Phase B, 4/21). Gender: masculine. 24 new glossary entries approved and committed: *Fatiga* (Fatigue); *Carente/Carencia* (Deprived/Deprivation — user rejected Exhausto as too broad/narrow; Cairn alignment overridden); *Heridas Leves/Graves/Permanentes* (wound severity tiers); *Dado del Destino* (Die of Fate); *Dado de Uso* (Usage Die); *Ungüento Sanador* (Healing Salve); *Tipos de descanso* (Types of rest); *Tirada de Salvación Enfrentada* (Contested Save); *Odre* (Waterskin); *Enfermedad* (Disease); *Elaboración Silvestre* (Wildcrafting); *Recuperar el aliento* (Catching Your Breath); *Potencia* (Potency); *Puntuación de Característica* (Ability Score); *Pérdida de Características* (Ability Score Loss); *Comidas Desesperadas/Silvestres/Sencillas/Elaboradas* (meal tiers); *Mermado/a* (Impaired); *Potenciado/a* (Enhanced). Reviewer: 0 critical, 8 major (all fixed), 10 minor. |
 | 2026-04-18 | `combat.md` translated (Phase B, 5/21). Gender: feminine. 34 new glossary entries approved and committed: *Sorpresa* (Surprise); *Reacción* (Reaction); *Ronda/Rondas* (Round — Cairn ES aligned, avoids Turno collision); *Al lado/Cercano/Lejano/Distante* (range bands Close/Near/Far/Distant); *Zona* (Zone); *Intenciones* (Intentions); *Destacamento* (Detachment); *Moral* (Morale); *Equilibrado/a* (Balanced); *Rápido/a* (Fast); *Lento/a* (Slow); *Alcance* (Reach); *Estallido* (Blast — Ráfaga rejected as rapid-fire/gust); *Ataques Ordinarios* (Mundane attacks — Físicos rejected as too constraining); *Ataques Especiales* (Special attacks); *Armadura* (Armor); *Armadura Ligera/Media/Pesada* (Light/Medium/Heavy armor); *Escudos* (Shields); *Hostil/Receloso/Curioso/Amable/Servicial* (Reaction table results). Reviewer: 10 critical + 9 major (all fixed). Key systemic fix: feminine file-gender mis-applied to masculine nouns *personaje* and *objetivo* (M5/M7/M8 — swept across file). |
 | 2026-04-19 | `index.md` re-run (output file was never saved in the 2026-04-18 session). Full pipeline: 0 critical, 0 major, 5 minor (all stylistic, none actioned). Output saved to `projects/bdp/output/index.md`. |
+| 2026-04-19 | `introduction.md` re-translated (Phase B, 2/21 saved). Gender: masculine. 5 new glossary entries: *Combate* (Combat chapter); *Armas* (Weapon/Weapons chapter shorthand for `weapons-armor-gear.md`, full title TBD); *Mazmorras* (Dungeons chapter); *Creación de Personaje* (Character Creation chapter); *Directora de Juego/Maestra de Mazmorras* (parenthetical gloss of Warden, feminine forms). 0 critical, 1 major fixed (removed "de la comunidad" addition from feedback phrase), 1 minor fixed ("cualquier otra cosa" → "cualquier cosa"). |
 | 2026-04-19 | `character-creation.md` translated (Phase B, 6/21). Gender: masculine. 27 new glossary entries approved and committed: *Suerte* (Luck — Die of Fate had reserved this slot); *Especie Fantástica* (Fantasy Species); *Resistente/Arcano/Astuto/Adaptable* (species abilities — Adaptable kept as valid Spanish cognate per user); *Enclenque/Recio/Torpe/Hábil/Indisciplinado/Resuelto* (ability score descriptors — Tough split into Resistente species vs Recio stat); *Voluminoso/Mochila* (Bulky/Backpack); *Especialización en Tipo de Daño / Especialización en Habilidad de Arma* (proficiency pair, avoiding D&D-coded competencia); *Habilidad de Oficio* (Career Skill); *Mozo/Joven/Adulto/Maduro/Anciano* (age tiers — switched from experience-vocabulary to pure age vocabulary after iteration; progression reflects Spanish life stages); *Contundente/Perforante/Cortante* (damage types, community standard); *Sangrado X/Aturdimiento X* (Bleed/Shock tags — Aturdimiento names the mechanical effect, Descarga reserved for magic.md elemental Shock). One placeholder remains: `[MISSING: Brutal]` (TBD). Reviewer: 18 critical (all placeholder fills), 0 structural issues, 0 fabrication, 0 omissions. |
