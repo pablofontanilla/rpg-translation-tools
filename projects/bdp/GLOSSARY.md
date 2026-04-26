@@ -94,7 +94,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Fatigue | Fatiga | Agotamiento (rejected: reserved for Deprivation); Carga (rejected: collides with Charge) | fem. sing. | Capitalised game-term: *la Fatiga*. Plural: *Fatigas*. Cairn ES exact alignment. |
 | Impaired | Mermado/a | Desventajado (rejected: awkward as table entry); Deteriorado (rejected: less idiomatic) | adjective, agrees with modified noun | Capitalised: *Mermado* (masc.), *Mermada* (fem.). Default for *Ataque*: *Mermado*. Forms antonym pair *Potenciado/Mermado* with Enhanced. |
 | Enhanced | Potenciado/a | Mejorado (rejected: generic); Amplificado (rejected: too technical) | adjective, agrees with modified noun | Capitalised: *Potenciado* (masc.), *Potenciada* (fem.). Antonym pair with *Mermado*. Shares root with approved miracle *Potenciar*. |
-| Poisoned | — TBD — | | | |
+| Poisoned | Envenenada | Emponzoñada (valid but archaic) | adjective, fem. agreeing with *arma* | Capitalised as weapon variation: *Envenenada*. Distinct from skill *Envenenador*. Source: weapon inflicts poison damage to STR/DEX/WIL. |
 | Bleed X | Sangrado X | Hemorragia X (rejected: clinical, long); Sangría X (rejected: Spain drink collision) | masc. sing. noun, invariable tag | Capitalised as weapon tag: *Sangrado (X)*. Example: *Sangrado (5)*. Cross-file: weapons-armor-gear.md. |
 | Shock X | Aturdimiento X | Impacto X (rejected: too generic); Descarga X (rejected: implies electricity — elemental Shock in magic.md will use *Descarga* separately) | masc. sing. noun, invariable tag | Capitalised as weapon tag: *Aturdimiento (X)*. Names the mechanical effect (target fails next DES save), not an element. Example: *Aturdimiento (8)*. Cross-file: weapons-armor-gear.md. |
 | Infectious | — TBD — | | | |
@@ -110,7 +110,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Bludgeoning | Contundente | De impacto (rejected: prepositional phrase, not a label); Machacante (rejected: colloquial) | invariable adjective | Capitalised as damage-type keyword: *Contundente*. Community standard across Pathfinder ES, D&D ES, OSE ES. Cross-file: friends-foes-monsters.md, careers-skills.md, weapons-armor-gear.md. |
 | Piercing | Perforante | Penetrante (rejected: more common for depth/intensity); Punzante (rejected: metaphorical ambiguity in Spain) | invariable adjective | Capitalised as damage-type keyword: *Perforante*. Community standard. Cross-file: friends-foes-monsters.md, careers-skills.md, weapons-armor-gear.md. |
 | Slashing | Cortante | Tajante (rejected: "assertive/decisive" metaphorical in Spain); Lacerante (rejected: medical register) | invariable adjective | Capitalised as damage-type keyword: *Cortante*. Community standard. Cross-file: friends-foes-monsters.md, careers-skills.md, weapons-armor-gear.md. |
-| Silvered | — TBD — | | | Weapon property / damage type |
+| Silvered | Plateada | De Plata (rejected: implies "made of silver" which is brittle — silvered is a coating); Argéntea (rejected: literary) | adjective, fem. agreeing with *arma* | Capitalised as weapon variation: *Plateada*. Source: silvered weapons deal normal damage against supernatural creatures. |
 | Blast | Estallido | Ráfaga (rejected: connotes rapid-fire/gust — ambiguous for area damage); Explosión (rejected: too long for inline tag) | masc. sing. | Capitalised keyword, italicised following source convention: *Estallido*. "excepto los ataques con *Estallido*"; "tiene la propiedad *Estallido*." |
 | Mundane attacks | Ataques Ordinarios | Ataques Físicos (rejected: user preferred Ordinarios as less constraining — e.g. a non-magical curse would be awkward as "physical"); Ataques Normales (rejected: informal) | masc. plural | Capitalised: *Ataques Ordinarios*. Antonym: *Ataques Especiales*. "weapons, claws, teeth, etc." |
 
@@ -122,6 +122,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Severe wounds | Heridas Graves | Heridas Severas (rejected: gallicism, *grave* is standard medical register); Heridas Mayores (rejected: doesn't convey serious-medical-attention weight) | fem. plural | Capitalised: *Heridas Graves*. Sing.: *Herida Grave*. |
 | Permanent wounds | Heridas Permanentes | Heridas Irreparables (rejected: longer); Heridas Crónicas (rejected: medical register implies managed, not permanent) | fem. plural | Capitalised: *Heridas Permanentes*. Sing.: *Herida Permanente*. |
 | Wounding | — TBD — | | | |
+| Decayed | Deteriorada | Desgastada (valid fallback, less harsh); Oxidada (rejected: too specific to metal); Carcomida (rejected: insects/wood register) | adjective, fem. agreeing with *arma* | Capitalised as weapon variation: *Deteriorada*. Source: rusty/worn/battered; breaks after rolling max damage once. ⚠ Cross-file: friends-foes-monsters.md may use Decayed for monsters — propose then. |
 
 ### Weapon Properties
 
@@ -136,10 +137,11 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Reach | Alcance | Largo alcance (rejected: unnecessary adjective); Extensión (rejected: no RPG precedent) | masc. sing. | Capitalised: *Alcance*. Standard phrase: "armas con **Alcance**". Community standard (D&D ES, Pathfinder ES). Initiative order: "armas con **Alcance** antes que armas Lentas (d10)." |
 | Brutal X | Brutal (X) | Impacto Brutal (rejected: too long); Golpe Brutal (rejected: Golpe rejected in Attack entry) | invariable adjective as nominal tag | Capitalised as weapon tag: *Brutal (X)*. Example: *Brutal (3)*. Invariable — no gender inflection. Set: *Sangrado (X) / Brutal (X) / Aturdimiento (X)*. Cross-file: weapons-armor-gear.md, careers-skills.md. |
 | Counter X | Contra (X) | Contraataque (rejected: reserved for Fight Back); Rebote / Contragolpe (rejected: less idiomatic than the fencing term) | fem. sing. (*la Contra*) | Spanish fencing term; X is numeric, keep the X; e.g. *Daga de Parada — Contra (1)* |
-| Heavy X | — TBD — | | | X is numeric; keep the X |
-| Push X | — TBD — | | | X is numeric; keep the X |
-| Quick X | — TBD — | | | X is numeric; keep the X |
-| Sweep X | — TBD — | | | X is numeric; keep the X |
+| Heavy X | Aplastante (X) | Pesada (rejected: hard collision with *Armadura Pesada*); Demoledora (valid fallback, longer) | adjective, fem. agreeing with *arma* | Capitalised tag: *Aplastante (X)*. Mechanic: ignores X armor but DAMAGE rolls ≤ X miss. X is numeric; keep the X. |
+| Push X | Empuje (X) | Empujón (rejected: more violent, less mechanical-sounding); Impulso (rejected: shifts to "drive") | masc. sing. noun, invariable tag | Capitalised: *Empuje (X)*. Mechanic: pushes target Al lado → Cercano. X is numeric; keep the X. |
+| Quick X | Veloz (X) | Rápida (rejected: hard collision with *arma Rápida*/Fast); Ágil (rejected: rejected in Fast entry) | adjective, fem. agreeing with *arma* | Capitalised: *Veloz (X)*. Mechanic: treat your DES as +X for initiative. X is numeric; keep the X. |
+| Sweep X | Barrido (X) | Tajo Amplio (rejected: longer, less iconic); Arco (rejected: bow collision) | masc. sing. noun, invariable tag | Capitalised: *Barrido (X)*. D&D 5e ES community standard. Mechanic: bonus attack on adjacent target. X is numeric; keep the X. |
+| Magic X | Mágica (X) | Encantada (rejected: shifts to enchantment-narrow); Arcana (rejected: collision with Magia Arcana) | adjective, fem. agreeing with *arma* | Capitalised tag: *Mágica (X)*. Mechanic: +X to damage roll. X is numeric; keep the X. |
 | Hefty | — TBD — | | | Weapon property |
 | Fragile | — TBD — | | | Weapon property |
 | Lightweight | — TBD — | | | Weapon property |
@@ -155,9 +157,9 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Light Armor | Armadura Ligera | Armadura leve (rejected: medical/severity register in Spain); Armadura liviana (rejected: Latin American regionalism) | fem. sing. | "1 de Armadura se denomina **Armadura Ligera**." |
 | Medium Armor | Armadura Media | Armadura intermedia (rejected: longer; "media" preferred) | fem. sing. | "2 de Armadura como **Armadura Media**." |
 | Heavy Armor | Armadura Pesada | Armadura gruesa (rejected: shifts meaning to thickness) | fem. sing. | "3 de Armadura como **Armadura Pesada**." Used frequently in Block/Dodge rules. |
-| Refined Medium Armor | — TBD — | | | |
-| Crude Armor | — TBD — | | | |
-| Legendary Armor | — TBD — | | | |
+| Refined Medium Armor | Armadura Media Refinada | Armadura Media Pulida (rejected: drifts to surface treatment); Armadura Media Mejorada (rejected: collision with Mejorada weapon variation) | fem. sing. | Capitalised: *Armadura Media Refinada*. Source: same protection as Medium, but lightweight organic materials (bone, chitin, scale, enchanted wood). Lacks Bulky tag. |
+| Crude Armor | Armadura Tosca | Armadura Rudimentaria (rejected: longer); Armadura Improvisada (valid fallback) | fem. sing. | Capitalised: *Armadura Tosca*. Source: improvised materials, found on bandits. |
+| Legendary Armor | Armadura Legendaria | Armadura Mítica (rejected: distinguishable from Legendaria) | fem. sing. | Capitalised: *Armadura Legendaria*. Made from rare metals (mithril etc.). Same surface form rule as Legendary weapon variation → *Legendaria*. |
 | Shields | Escudos | Broqueles (rejected: archaic buckler register); Paveses (rejected: too specific) | masc. plural (sing. *Escudo*) | Capitalised: *Escudo/Escudos*. Cairn ES–aligned. Block rule: "un arma **Equilibrada** o **Lenta**, o un **Escudo**." Always broken when sacrificed and cannot be repaired. |
 
 ### Arcane Magic
@@ -182,6 +184,7 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 |---|---|---|---|---|
 | Divine Magic | Magia Divina | Magia Sagrada (rejected: emphasises sanctity over divinity); Magia de los Dioses (rejected: wordy) | fem. sing. | Capitalised: *la Magia Divina*. Parallel to *Magia Arcana*. |
 | Faith Dice (d6) | Dados de Fe (d6) | Dados Sagrados (rejected: shifts to sanctity); Dados Divinos (rejected: doubles up with Magia Divina) | masc. plural (sing. *Dado de Fe*) | Capitalised: *los Dados de Fe*. Preserve *(d6)*. Mirrors Magic Dice — abbreviation **DF** (see FD row). |
+| Faith Die (d6) | Dado de Fe (d6) | — | masc. sing. | Singular form. Used in Devotion skill: *+1 Dado de Fe*. |
 | FD | DF | FD (rejected: Hispanicise abbreviations policy) | masc. plural | Hispanicised abbreviation for *Dados de Fe*. Mirrors DM (Dados de Magia). First mention per page: *Dados de Fe (DF)*. |
 | Divine Protection | Protección Divina | Égida Divina (rejected: archaic); Bendición Protectora (rejected: redundant) | fem. sing. | Capitalised: *Protección Divina*. |
 | Higher Power | Poder Superior | Potencia Superior (rejected: less natural in faith contexts); Divinidad (rejected: too narrow — source includes non-deity powers) | masc. sing. | Capitalised: *el Poder Superior*. Plural: *Poderes Superiores*. |
@@ -258,15 +261,13 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Settlement hirelings | — TBD — | | | |
 | Wilderness hirelings | — TBD — | | | |
 | Warfare hirelings | — TBD — | | | |
-| Allies & Morale | — TBD — | | | Section/rule name |
-| Mercenary | — TBD — | | | |
 
 ### Rest and Healing
 
 | English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
 |---|---|---|---|---|
 | Types of rest | Tipos de descanso | Tipos de reposo (rejected: medical/formal, Cairn ES uses *descanso*); Clases de descanso (rejected: heavier) | masc. plural (descriptive) | Lowercase table header (descriptive, not a proper-noun term). Rest tier names: *Ninguno / Peligroso / Normal / Cómodo*. |
-| Healer's Kit | — TBD — | | | Gear item |
+| Healer's Kit | Botiquín | Kit del Sanador (rejected: collision with *Sanador* skill name); Estuche del Sanador (rejected: same collision) | masc. sing. | Capitalised as gear item: *Botiquín*. Idiomatic single word. 3 uses. |
 | Healing Salve | Ungüento Sanador | Bálsamo Curativo (rejected: more archaic/literary); Pomada Sanadora (rejected: cosmetic register) | masc. sing. | Capitalised as recipe/item name: *Ungüento Sanador*. Plural: *Ungüentos Sanadores*. |
 | Treat Injuries | — TBD — | | | Action name |
 | Catching Your Breath | Recuperar el aliento | Tomar aliento (rejected: doesn't capture recovery aspect); Descanso breve (rejected: loses idiom) | verb phrase (section heading) | First word only capitalised as H3: *Recuperar el aliento*. Exact Spanish idiom. |
@@ -287,7 +288,9 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Carrying capacity | — TBD — | | | |
 | Backpack | Mochila | Zurrón (rejected: shepherd's bag, misleading mechanics); Morral (rejected: military register, less recognised) | fem. sing. | Capitalised as gear item: *Mochila*. Cairn ES aligned. Cross-file: weapons-armor-gear.md. |
 | Waterskin | Odre | Cantimplora (rejected: modern canteen register, anachronistic); Pellejo de agua (rejected: archaic/peasant register) | masc. sing. | Capitalised as gear item: *Odre*. Plural: *Odres*. Five-file term: rules.md, weapons-armor-gear.md, character-creation.md, wilderness.md, magic.md. |
-| Rations | Raciones | Víveres (rejected: literary register); Provisiones (rejected: loses fixed-quantity connotation) | fem. plural (sing. *Ración*) | Capitalised as gear item: *Raciones*. In-list: *Tres días de Raciones (1 hueco)*. Cairn ES–aligned. Cross-file: wilderness.md, rules.md. |
+| Rations | Raciones | Víveres (rejected: literary register); Provisiones (rejected: loses fixed-quantity connotation) | fem. plural (sing. *Ración*) | Capitalised as gear item: *Raciones*. In-list: *Tres días de Raciones (1 espacio)*. Cairn ES–aligned. Cross-file: wilderness.md, rules.md. |
+| Inventory slot / slots | espacio / espacios | hueco (used in character-creation.md prior session — drift now reconciled to *espacio* on 2026-04-26 with retro-fix); ranura (rejected: too modern/technical) | masc. sing./pl. | Lowercase in prose: *1 espacio*, *25 espacios*. Cairn ES aligned. Cross-file: SRD-wide (rules.md, character-creation.md, weapons-armor-gear.md, dungeons.md, wilderness.md). |
+| Carrying capacity | capacidad de carga | Capacidad de transporte (rejected: shifts to vehicle) | fem. sing. | Lowercase in prose: *capacidad de carga*. Compound noun. Cross-file: weapons-armor-gear.md (horse stat block), character-creation.md (PC inventory). |
 
 ### Character Advancement
 
@@ -344,6 +347,312 @@ Used in the ability score descriptor table. Capitalised in table cells only; low
 | Shared Objectives | Metas comunes | Objetivos compartidos (rejected: user preferred more natural Spanish over Cairn ES literal match) | fem. plural | Design principle heading. First word only capitalised: *Metas comunes*. |
 | Player Choice | Decisiones del personaje | Decisiones de las jugadoras (rejected: genitive inflects by file gender; gender-stable form preferred) | fem. plural | Design principle heading. First word only capitalised. Gender-stable: *del personaje* avoids file-gender inflection SRD-wide. |
 | Narrative Focus | Enfoque narrativo | La narrativa ante todo (rejected: too emphatic for subsection header); Prioridad narrativa (rejected: bureaucratic) | masc. sing. | Design principle and bold subsection header. First word only capitalised: *Enfoque narrativo*. |
+
+### Careers
+
+Career names from `careers-skills.md`. Each is an H3 section heading and a noun referring to a practitioner of the career. File-gender form determines the surface in any given file.
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Assassin | Asesino / Asesina | Sicario (rejected: hired-killer-only register, narrower); Matón (rejected: thug, lacks discretion) | masc./fem. | Capitalised as career label and section heading: *### Asesino*. Cross-file: friends-foes-monsters.md likely. |
+| Blacksmith | Herrero / Herrera | Forjador (valid but emphasises forging — *herrero* covers full smithing) | masc./fem. | *### Herrero*. Plural: *Herreros*. |
+| Destitute | Indigente | Pordiosero (rejected: narrower — beggars only); Vagabundo (valid but shifts to wandering); Menesteroso (rejected: high-register/literary) | invariable adjective/noun | *### Indigente*. Source describes vagrants/tramps/beggars; *Indigente* is the umbrella term. |
+| Farmer | Granjero / Granjera | Labrador (rejected: narrower — field-worker only, BDP description includes animal husbandry); Agricultor (rejected: more formal/agronomic) | masc./fem. | *### Granjero*. |
+| Gladiator | Gladiador / Gladiadora | — | masc./fem. | *### Gladiador*. Direct cognate. |
+| Hunter | Cazador / Cazadora | Montero (rejected: narrower — game-hunter, archaic); Trampero (rejected: shifts to trapper) | masc./fem. | *### Cazador*. |
+| Magic-User | Usuario de Magia | Mago (rejected: too narrow — source explicitly lists wizard/witch/sorcerer/warlock/cultist/spellslinger as variants; *Mago* would collapse the deliberate umbrella); Lanzador de Hechizos (rejected: clunky) | masc. sing. | *### Usuario de Magia*. The career deliberately has no in-fiction profession; it's a class umbrella. *Usuario* preserves the meta/system register the source uses ("Magic-User" in OSR/D&D tradition). |
+| Mercenary | Mercenario / Mercenaria | Soldado de Fortuna (rejected: longer, periphrasis); Asalariado (rejected: shifts to "wage worker" generally) | masc./fem. | *### Mercenario*. Replaces stale Hirelings TBD. Cross-file: friends-foes-monsters.md, hirelings sections. |
+| Merchant | Mercader | Comerciante (valid but shifts to shopkeeper — source explicitly says "Merchants are not shopkeepers"); Tratante (rejected: livestock/dealings register) | invariable masc./fem. | *### Mercader*. The wide-traveling-trader sense. |
+| Minstrel | Juglar | Trovador (rejected: narrower — courtly love poet); Bardo (valid but D&D-coded, may collide if BDP later uses "Bard") | invariable masc./fem. | *### Juglar*. Wandering tavern-singer. |
+| Noble | Noble | Aristócrata (rejected: more political register); Patricio (rejected: Roman/historical) | invariable | *### Noble*. |
+| Priest | Sacerdote / Sacerdotisa | Cura (rejected: Catholic-coded); Clérigo (rejected: D&D-coded class name) | masc./fem. | *### Sacerdote*. Cross-file: friends-foes-monsters.md probably. |
+| Sailor | Marinero / Marinera | Marino (rejected: shifts to naval officer); Navegante (rejected: shifts to navigator) | masc./fem. | *### Marinero*. |
+| Scribe | Escriba | Erudito (rejected: shifts to scholar generally — career description is broader than just writing — and locks Erudito for *Learned* skill); Amanuense (rejected: copyist register only) | invariable masc./fem. | *### Escriba*. Source covers cartographers/historians/philosophers/etc.; *Escriba* is the OSR/D&D umbrella for researcher-with-pen. |
+| Soldier | Soldado / Soldada | Militar (rejected: more institutional); Guerrero (rejected: archetype not vocation) | masc./fem. | *### Soldado*. Note: feminine *Soldada* historically means "soldier's pay" — modern Spanish (RAE-accepted) uses *Soldada* for fem. soldier. |
+| Thief | Ladrón / Ladrona | Ratero (rejected: petty-thief only); Caco (rejected: colloquial) | masc./fem. | *### Ladrón*. |
+| Wanderer | Trotamundos | Errante (rejected: more abstract, less professional); Vagabundo (collision risk with Destitute fallback); Caminante (rejected: shifts to "walker") | invariable masc./fem. | *### Trotamundos*. Invariable plural. |
+| Common Knowledge | Conocimientos Comunes | Conocimiento Común (rejected sing.: source uses "knowledge" but the system describes a list of things-known); Saber Común (rejected: more literary) | masc. plural | H2 heading capitalised both words: *## Conocimientos Comunes*. Bold prose label per career uses sentence case: *Conocimientos comunes:*. |
+| Trinket | Baratija / Baratijas | Chuchería (rejected: snack-collision in Spain); Bagatela (rejected: shifts to "trifle") | fem. sing. (pl. *Baratijas*) | Inline rolled-item label. Format mirrors source: *Baratija (d4):*. |
+
+### Skill Categories
+
+H3 section headings under the *Skills* H2; also bold prose labels in each career's skill bullets (e.g. **Combat**: ..., **Allies & Morale**: ...).
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Allies & Morale | Aliados y Moral | Aliados y Ánimo (rejected: *Moral* already locked for Morale); Apoyo y Moral (rejected: weaker) | masc. plural + fem. sing. (mixed) | H3 heading and bold prose label. Replaces stale Hirelings TBD. |
+| Combat (skill category) | Combate | — | masc. sing. | H3 heading and bold label. Same surface as Combat chapter name. |
+| Esoteric & Arcane | Esotérico y Arcano | Lo Esotérico y lo Arcano (rejected: bookish, longer); Misticismo y Arcano (rejected: introduces "Misticismo" not in source) | masc. sing. (paired adjectives) | H3 + bold label. |
+| Exploration (skill category) | Exploración | — | fem. sing. | H3 + bold label. |
+| Knowledge | Conocimiento | Saber (rejected: too literary as a category label); Erudición (rejected: implies academic level, narrower) | masc. sing. | H3 + bold label. |
+| Socializing | Socialización | Sociabilidad (rejected: trait/personality register); Trato Social (rejected: longer, less direct) | fem. sing. | H3 + bold label. RAE-accepted. |
+| Tricks & Subterfuge | Trucos y Subterfugios | Engaños y Trampas (rejected: narrower — *engaños* loses the lighter "tricks" connotation); Artimañas y Subterfugios (rejected: collides with approved heading "Artimañas y proezas" for Stunts & Maneuvers in combat.md) | masc. plural + masc. plural | H3 + bold label. *Trucos* over *Artimañas* avoids heading collision. |
+
+### Skills — Allies & Morale
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Animal Attuned | Afinidad Animal | Empatía Animal (valid fallback, more clinical); Comprensión Animal (rejected: longer) | fem. sing. | Capitalised skill label. |
+| Animal Companion | Compañero Animal | Mascota (rejected: implies pet of low capability — source gives 2d6 stats / 3 HP / d6 attack); Bestia Compañera (rejected: longer) | masc. sing. | Default *Compañero*; if specific in-fiction animal is fem., narrative may inflect. |
+| Commander | Comandante | Líder (rejected: too generic) | invariable masc./fem. | Single-word skill label. |
+| Companion | Compañero / Compañera | Lacayo (rejected: pejorative); Asistente (rejected: bureaucratic) | masc./fem. | Distinct from *Compañero Animal* (animal-specific). Source: "assistant, bodyguard, or errand boy". File-gender form. |
+| Impressive Skills | Habilidades Impresionantes | Hazañas Impresionantes (rejected: shifts to deeds, not skills); Aptitudes Impresionantes (valid fallback) | fem. plural | Aligned with chapter term *Habilidades*. |
+| Inspiring | Inspirador / Inspiradora | Inspirante (rejected: less idiomatic) | masc./fem. adjective | Single-word adjective skill label. File-gender form. |
+| Mediator | Mediador / Mediadora | Negociador (valid but emphasises negotiation outcome); Diplomático (rejected: shifts to formal envoy) | masc./fem. | Source: "+1 reaction roll for those you share a language with". |
+| Provocateur | Provocador / Provocadora | Instigador (valid fallback, less duel-specific); Pendenciero (rejected: shifts to "quarrelsome" trait) | masc./fem. | Source: forces a duel on failed VOL Save. |
+| Rousing Words | Palabras Inspiradoras | Palabras de Aliento (rejected: weaker, comfort-not-rouse); Arenga (rejected: noun-singular, breaks parallel) | fem. plural | |
+| Singer | Cantor / Cantora | Cantante (rejected: contemporary entertainment register); Trovador (collision risk with Minstrel) | masc./fem. | Heroic/epic singer. File-gender form. |
+
+### Skills — Combat
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Alert | Alerta | Vigilante (rejected: shifts to night-watch role); Atento (valid but weaker) | invariable | |
+| Armor Expert | Experto en Armadura / Experta en Armadura | Maestro de la Armadura (rejected: instructional connotation) | masc./fem. | File-gender form. ⚠ *Experto* lowercase here in prose; capitalised as skill label. Distinct from Expert (advancement tier) by context (skill takes complement *en Armadura*). |
+| Bloodlust | Sed de Sangre | Furia Sanguinaria (rejected: shifts to rage register — distinct skill *Furia* exists); Sanguinario (valid as adjective but skill is a noun-state) | fem. sing. | |
+| Bludgeoning Proficiency | Especialización en Contundente | — | fem. sing. | Mirrors *Damage Type Proficiency → Especialización en Tipo de Daño* pattern. Damage-type label as complement. |
+| Brawler | Pendenciero / Pendenciera | Camorrista (valid fallback); Peleador (rejected: regional/colloquial) | masc./fem. | Source: "your unarmed strikes do d6". File-gender. |
+| Brutal Blows | Golpes Brutales | Golpes Demoledores (rejected: shifts to "demolishing") | masc. plural | Skill-label use of *Golpes*; no collision with Attack entry rejection of *Golpe* — that's about the singular game-action label. |
+| Crippling Shot | Disparo Lisiador | Tiro Lisiador (valid fallback; *disparo* preferred for ranged-shot specificity); Disparo Inhabilitador (rejected: longer, less vivid) | masc. sing. | |
+| Defensive Posture | Postura Defensiva | Posición Defensiva (rejected: shifts to spatial position); Guardia Defensiva (rejected: redundant) | fem. sing. | |
+| Fancy Footwork | Juego de Pies | Pies Ágiles (valid fallback); Footwork (rejected: anglicism) | masc. sing. | Standard Spanish boxing/fencing term. |
+| Firm Grip | Agarre Firme | Empuñadura Firme (rejected: weapon-specific); Mano Firme (rejected: marksmanship-narrow) | masc. sing. | |
+| Hard to Kill | Difícil de Matar | Coriáceo (valid metaphor but obscure as label); Resistente (collision with Tough/Fantasy Species) | adjective phrase | Source mechanic: reroll TSDC. |
+| Merciless | Despiadado / Despiadada | Cruel (rejected: shifts to general personality trait); Implacable (rejected: shifts to "relentless") | masc./fem. | File-gender form. |
+| Momentum Master | Maestro del Ímpetu / Maestra del Ímpetu | Maestro del Impulso (rejected: *Impulso* shifts to "drive/urge"); Maestro del Envión (rejected: regional) | masc./fem. | File-gender form. |
+| Mounted Warrior | Guerrero Montado / Guerrera Montada | Jinete Guerrero (rejected: redundant); Caballero Montado (rejected: knight-class connotation) | masc./fem. | File-gender form. Confirms informal usage in character-improvement.md. |
+| Patient Strike | Golpe Paciente | Ataque Paciente (rejected: parallel with other "strike" skills using *Golpe*); Estocada Paciente (rejected: fencing-narrower) | masc. sing. | |
+| Piercing Proficiency | Especialización en Perforante | — | fem. sing. | Mirrors Bludgeoning Proficiency pattern. |
+| Protect | Proteger | Defender (rejected: collision with *Defensa* combat action); Cubrir (valid but shifts to "cover" tactical sense) | verb (skill named with infinitive) | Matches source verb form. |
+| Quick Draw | Desenvaine Rápido | Mano Rápida (rejected: shifts to dexterity-trick generic); Desenfunde Rápido (rejected: handgun connotation) | masc. sing. | *Desenvaine* (RAE-accepted) is the action of drawing a weapon. |
+| Rage | Furia | Ira (rejected: emotion-only, less martial); Berserker (rejected: anglicism) | fem. sing. | Distinct from *Sed de Sangre* (Bloodlust). |
+| Savage Strikes | Golpes Salvajes | Ataques Salvajes (rejected: parallel with Brutal Blows using *Golpes*); Golpes Brutales (collision with Brutal Blows) | masc. plural | |
+| Showfighter | Espectacular | Luchador Espectacular (valid but longer); Histriónico (rejected: pejorative); Showman (rejected: anglicism) | invariable adjective | Source mechanic: +1 armor, FUE 18 with audience. |
+| Slashing Proficiency | Especialización en Cortante | — | fem. sing. | Mirrors Bludgeoning Proficiency pattern. |
+| Snake's Parry | Parada de la Serpiente | Parada Serpentina (rejected: less iconic phrasing); Parada del Áspid (rejected: too specific) | fem. sing. | Uses approved *Parada*. |
+| Throwing Master | Maestro del Lanzamiento / Maestra del Lanzamiento | Lanzador Maestro (rejected: parallel with other Master skills); Maestro de la Puntería (rejected: shifts to aim-only) | masc./fem. | File-gender form. |
+| Trooper | Veterano de Tropa | Soldado Raso (rejected: shifts to enlisted-rank); Tropero (rejected: regional); Soldado de Línea (rejected: heavier) | masc. sing. | Compound, distinct from bare *Veterano* tier reservation. |
+| True Strikes | Golpes Verdaderos | Golpes Auténticos (rejected: weaker mystic register); Golpes Sagrados (rejected: too explicitly religious — source allows non-deity Priests) | masc. plural | "True" carries the spiritual-discipline sense — Priest skill that ignores Armor. |
+| Tunnel Vision | Visión de Túnel | Concentración Total (rejected: less iconic); Foco Absoluto (rejected: bureaucratic) | fem. sing. | Spain TTRPG community uses this calque. |
+| Wind's Wrath | Ira del Viento | Furia del Viento (rejected: collides with skill *Furia*/Rage); Cólera del Viento (valid fallback, more literary) | fem. sing. | |
+
+### Skills — Esoteric & Arcane
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Devotion (skill) | Devoción | — | fem. sing. | Source: +1 Faith Die. |
+| Elemental (skill) | Elemental | — | invariable | Direct cognate. ⚠ Same word may appear as damage-type descriptor — context disambiguates (skill label vs. damage descriptor). |
+| Gifted | Dotado / Dotada | Talentoso (rejected: more generic); Iluminado (rejected: spiritual-religious) | masc./fem. | Source: +1 Magic Dice. File-gender form. |
+| Heightened Senses | Sentidos Agudizados | Sentidos Aumentados (rejected: techy register); Sentidos Despiertos (valid fallback) | masc. plural | |
+| Lay On Hands | Imposición de Manos | Toque Sanador (rejected: D&D Touch of Healing collision); Manos Sanadoras (rejected: shifts to skill possessor description) | fem. sing. | Standard religious term in Spanish. |
+| Magic-Sense | Sentido Mágico | Sentido de la Magia (rejected: longer) | masc. sing. | Hyphen drops in Spanish. |
+| Night Sight | Visión Nocturna | Vista Nocturna (rejected: parallels less commonly); Ojos de Gato (rejected: too colloquial) | fem. sing. | Standard. |
+| Sensitive Nose | Olfato Sensible | Nariz Sensible (rejected: shifts to organ — *Olfato* is the sense); Olfato Agudo (valid fallback) | masc. sing. | |
+| Third Eye | Tercer Ojo | — | masc. sing. | Direct cognate, established mystical concept. |
+| Words of Grace | Palabras de Gracia | Palabras Sagradas (rejected: drifts to "sacred"); Plegaria de Gracia (rejected: prayer-only register) | fem. plural | |
+
+### Skills — Exploration
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Acrobat | Acróbata | — | invariable masc./fem. | Single-word. |
+| Mount Mastery | Maestría con Monturas | Dominio de Monturas (rejected: heavier); Jinete Experto (valid fallback) | fem. sing. | |
+| Scavenger | Carroñero / Carroñera | Rebuscador (rejected: less idiomatic); Recolector (rejected: shifts to hunter-gatherer) | masc./fem. | Source: "skilled at gaining useful resources from places where others might find none". File-gender. |
+| Scout | Explorador / Exploradora | Batidor (valid but military-narrower); Avanzadilla (rejected: collective noun) | masc./fem. | File-gender. |
+| Sea Legs | Marinería | Patas de Mar (rejected as calque); Pies Marineros (rejected: less idiomatic) | fem. sing. | Captures the seamanship sense in one word. |
+| Skilled Climber | Escalador Hábil / Escaladora Hábil | Trepador (rejected: childish/animal connotation); Escalador Diestro (rejected: collision with DEX/Destreza) | masc./fem. | File-gender. |
+| Sleuth | Sabueso / Sabuesa | Detective (rejected: anachronistic); Investigador (valid but bureaucratic) | masc./fem. | Source: "urban tracking, finding people in towns and cities". File-gender. |
+| Spelunker | Espeleólogo / Espeleóloga | Explorador de Cuevas (valid periphrasis); Cavernícola (rejected: pejorative) | masc./fem. | Source: "subterranean navigation". File-gender. |
+| Survival Expert | Experto en Supervivencia / Experta en Supervivencia | Superviviente Experto (rejected: parallel pattern); Maestro de la Supervivencia (rejected: instructional) | masc./fem. | File-gender. |
+| Tailshaker | Despistador / Despistadora | Borraculos (rejected: vulgar in Spain); Borrahuellas (valid fallback, more literal) | masc./fem. | "Throws off pursuit". File-gender. |
+| Tracker | Rastreador / Rastreadora | Cazador de Pistas (rejected: longer); Sabueso (collision with Sleuth) | masc./fem. | File-gender. |
+| Trap Master | Maestro de Trampas / Maestra de Trampas | Trampero (rejected: shifts to fur-trapper); Experto en Trampas (valid fallback) | masc./fem. | *Maestro* preferred for parallel with *Throwing Master*, *Momentum Master*. File-gender. |
+| Well-Traveled | Conocedor de Tierras / Conocedora de Tierras | Trotamundos (collision with Wanderer career); Viajero Veterano (rejected: collision with *Veterano* reservation); Mundano (rejected: pejorative ring as standalone) | masc./fem. | File-gender. |
+
+### Skills — Knowledge
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Appraiser | Tasador / Tasadora | Valuador (rejected: regional); Perito (valid but legal-narrow) | masc./fem. | File-gender. |
+| Bureaucrat | Burócrata | — | invariable masc./fem. | Single-word. |
+| Cook | Cocinero / Cocinera | Chef (rejected: anglicism) | masc./fem. | File-gender. |
+| Crafty | Mañoso / Mañosa | Hábil (collision with Deft/DEX descriptor); Apañado (rejected: regional/colloquial) | masc./fem. | Source: "repair non-magical objects". File-gender. |
+| Healer | Sanador / Sanadora | Curandero (valid but folk-medicine register, source includes anatomy/medicine); Médico (rejected: anachronistic) | masc./fem. | File-gender. |
+| Herbalist | Herborista | Hierbero (rejected: regional) | invariable masc./fem. | |
+| Learned | Erudito / Erudita | Letrado (rejected: legal register); Sabio (rejected: shifts to "wise" trait) | masc./fem. | File-gender. |
+| Librarian | Bibliotecario / Bibliotecaria | Archivero (rejected: archive-specific) | masc./fem. | File-gender. |
+| Loremaster | Maestro del Saber / Maestra del Saber | Sabio de las Tradiciones (rejected: longer, drift); Erudito Mayor (rejected: collision with Erudito/Learned) | masc./fem. | File-gender. |
+| Lumberjack | Leñador / Leñadora | Talador (valid but emphasises felling-act only) | masc./fem. | File-gender. |
+
+### Skills — Socializing
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Carouser | Juerguista | Bebedor (rejected: drinker-narrow); Parrandero (rejected: regional) | invariable masc./fem. | |
+| Friends in High Places | Amigos en las Alturas | Contactos en la Élite (rejected: bureaucratic); Padrinos Influyentes (rejected: shifts to godfather) | masc. plural | Direct calque, recognisable in Spanish. |
+| Friends in Low Places | Amigos en los Bajos Fondos | Contactos en los Bajos Fondos (valid fallback); Amigos en el Hampa (rejected: narrower) | masc. plural | *Bajos fondos* is the standard Spanish phrase for the seedy underbelly. |
+| Haggler | Regateador / Regateadora | Negociante (rejected: shifts to dealer); Negociador (rejected: shifts to formal mediator) | masc./fem. | File-gender. |
+| Market Access | Acceso al Mercado | Conexiones Mercantiles (rejected: drift); Acceso Comercial (rejected: bureaucratic) | masc. sing. | |
+| Smooth Talker | Labia | Pico de Oro (valid fallback, more colloquial); Adulador (rejected: shifts to flatterer) | fem. sing. | RAE: "facilidad de palabra". Single-word, idiomatic in Spain. |
+| Socialite | Mundano / Mundana | Cortesano (rejected: court-narrow); Asiduo (rejected: too generic); Habitué (rejected: anglicism via French) | masc./fem. | Connotation fits given "knows how to attend any function". File-gender. |
+
+### Skills — Tricks & Subterfuge
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Counterfeiter | Falsificador / Falsificadora | Falsario (valid fallback, more literary) | masc./fem. | File-gender. |
+| Escape Artist | Escapista | — | invariable masc./fem. | Single-word. |
+| Lockpicker | Forzador de Cerraduras / Forzadora de Cerraduras | Ganzuera (rejected: malformed, prior typo); Abrecerraduras (rejected: tool-name) | masc./fem. | File-gender. Confirms informal usage in character-improvement.md. |
+| Master of Disguise | Maestro del Disfraz / Maestra del Disfraz | Camaleón (rejected: too metaphorical); Disfrazador Experto (rejected: longer) | masc./fem. | File-gender. |
+| Opportunist | Oportunista | — | invariable masc./fem. | Single-word. |
+| Pickpocket | Carterista | Ladrón de Bolsillos (rejected: longer) | invariable masc./fem. | |
+| Pocket Change | Calderilla | Mendrugos (rejected: regional); Propinas (rejected: shifts to tips) | fem. sing. | Spanish word for small loose coins. |
+| Poison Resistance | Resistencia al Veneno | Inmunidad al Veneno (rejected: source says "resistance" not immunity) | fem. sing. | |
+| Poisoner | Envenenador / Envenenadora | Ponzoñero (valid but archaic) | masc./fem. | File-gender. |
+| Stashcraft | Maestría del Escondite | Arte del Escondite (valid fallback); Ocultador (rejected: shifts to actor-noun) | fem. sing. | Source: "hiding small items on your body". |
+| Subtle | Sutil | — | invariable | Single-word. |
+| Surveillance | Vigilancia | Acecho (rejected: shifts to lying-in-wait, narrower) | fem. sing. | |
+
+### Pricing System
+
+Price-tier labels used in `weapons-armor-gear.md`. Capitalised in table cells; lowercase in prose. Star symbols (☆/★) are pure decoration — copy as-is.
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| On Prices (heading) | Sobre los Precios | Acerca de los Precios (rejected: bureaucratic) | — | H2 heading. |
+| Inexpensive | Económico | Barato (rejected: pejorative connotation in Spain — "cheap quality"); Asequible (taken by Affordable) | masc. sing. | Capitalised in table cell only. |
+| Affordable | Asequible | Accesible (rejected: shifts to access not cost) | invariable | Capitalised in table cell only. |
+| Costly | Costoso | Caro (taken by Expensive) | masc. sing. | Capitalised in table cell only. |
+| Expensive | Caro | Encarecido (rejected: literary) | masc. sing. | Capitalised in table cell only. |
+| Very expensive | Muy caro | Carísimo (valid superlative but breaks parallel adjective form); Prohibitivo (rejected: shifts emphasis) | masc. sing. | Capitalised in table cell only. |
+| Coins (table column) | Monedas | Piezas (rejected: missing the *de oro* qualifier); Oro (rejected: ambiguous) | fem. plural | Table column header. |
+
+### Weapon Variations
+
+H2 *Variantes de Arma*. Six variation labels affecting weapon stat blocks.
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Weapon Variations (heading) | Variantes de Arma | Variaciones de Arma (rejected: less idiomatic) | fem. plural | H2. |
+| Normal (variation tier) | Normal | Estándar (valid fallback, anglicism-flavoured) | invariable | Capitalised tier label: *Normal*. |
+| Martial (variation tier) | Mejorada | Marcial (rejected: OSR-class-baggage; user judged it didn't carry the "professionally-made" connotation); Forjada (valid fallback, narrower); Trabajada (valid fallback, understated); De Maestría (rejected: overshoots tier) | adjective, fem. agreeing with *arma* | Capitalised: *Mejorada*. Source: "small modifications done by blacksmiths or seasoned veterans … one degree 'better' at their weapon skill" — *Mejorada* directly mirrors "one degree better". |
+| Legendary (weapon variation) | Legendaria | Mítica (rejected: distinguishable from Legendary; reserve) | adjective, fem. agreeing with *arma* | Capitalised: *Legendaria*. Same surface form as Legendary Armor → *Armadura Legendaria*. Has *Mágica (1)*. |
+
+(Decayed and Silvered defined in *Conditions and Status Effects* and damage section per their categorisation; Poisoned in *Conditions*.)
+
+### Weapon Names
+
+Catalog of weapons in the *Example Weapons* H2. Capitalised in table cells (proper-noun gear list), lowercase in prose. Section headings in **Section headings** sub-block.
+
+#### Section headings
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Weapons (H2) | Armas | — | fem. plural | H2 heading. |
+| Damage Types (H2) | Tipos de Daño | — | masc. plural | H2 heading. |
+| Example Weapons (H2) | Armas de Ejemplo | Ejemplos de Armas (rejected: less natural as section title) | fem. plural | H2 heading. |
+| Ranged Weapons (H3) | Armas a Distancia | Armas de Distancia (rejected: less idiomatic preposition); Armas Lejanas (rejected: shifts meaning) | fem. plural | H3 heading. |
+| Piercing Weapons (H3) | Armas Perforantes | — | fem. plural | H3 heading. |
+| Bludgeoning Weapons (H3) | Armas Contundentes | — | fem. plural | H3 heading. |
+| Slashing Weapons (H3) | Armas Cortantes | — | fem. plural | H3 heading. |
+
+#### Ranged
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Sling | Honda | — | fem. sing. | Capitalised in table. |
+| Shortbow | Arco Corto | — | masc. sing. | Capitalised in table. |
+| Longbow | Arco Largo | — | masc. sing. | Capitalised in table. |
+| Crossbow | Ballesta | — | fem. sing. | Capitalised in table. |
+| Greatbow | Arco Mayor | Arco Grande (rejected: less iconic); Arco Enorme (rejected: cartoonish) | masc. sing. | Capitalised in table. |
+
+#### Piercing
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Dagger | Daga | — | fem. sing. | |
+| Ceremonial Dagger | Daga Ceremonial | — | fem. sing. | |
+| Parrying Dagger | Daga de Parada | — | fem. sing. | Already exemplified in Counter X glossary entry. |
+| Rapier | Estoque | Florete (rejected: sport-fencing register, lighter weapon); Rapiera (rejected: anglicism) | masc. sing. | |
+| Spear | Lanza | — | fem. sing. | |
+| War Pick | Pico de Guerra | — | masc. sing. | |
+| Pitch Fork | Horca | Bieldo (valid but more agricultural); Trinche (rejected: regional) | fem. sing. | |
+| Boar-Hunting Spear | Lanza para Jabalíes | Venablo (rejected: any short hunting javelin, not boar-specific); Lanza Jabalinera (rejected: unusual coinage) | fem. sing. | |
+
+#### Bludgeoning
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Cudgel | Garrote | Cachiporra (valid more colloquial); Macana (rejected: regional) | masc. sing. | |
+| Simple Staff | Bastón Simple | — | masc. sing. | |
+| Sage's Staff | Bastón de Sabio | Bastón del Erudito (rejected: longer); Cayado del Sabio (rejected: druidic register) | masc. sing. | |
+| Flail | Mangual | — | masc. sing. | RAE-standard. |
+| Mace | Maza | — | fem. sing. | |
+| Spiked Mace | Maza con Púas | Maza Estrellada (valid but specific star-shape); Maza de Pinchos (informal) | fem. sing. | |
+| Maul | Almádena | Mazo de Guerra (rejected: less established); Marrazo (rejected: cleaver) | fem. sing. | Established Spanish term for the heavy two-handed sledge/maul. |
+| Warhammer | Martillo de Guerra | — | masc. sing. | |
+
+#### Slashing
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Shortsword | Espada Corta | — | fem. sing. | |
+| Axe | Hacha | — | fem. sing. | Takes *el* in singular for euphony but is grammatically fem. |
+| Longsword | Espada Larga | — | fem. sing. | |
+| Katana | Katana | — | fem. sing. | Standard loanword. |
+| Scimitar | Cimitarra | — | fem. sing. | |
+| Executioner's Axe | Hacha de Verdugo | Hacha del Verdugo (rejected: definite article over-specifies) | fem. sing. | |
+| Flamberge | Flamberge | Espada Flamígera (valid but loses period name); Espada Llameante (rejected: drifts to magical fire) | fem. sing. | Standard preserved-French name. |
+| Halbert | Alabarda | — | fem. sing. | Source typo: should be "Halberd". RAE-standard *Alabarda*. |
+| Greataxe | Hacha de Guerra | Hacha Mayor (rejected: sounded weird per user); Hacha Grande (rejected: bland); Hachón (rejected: torch collision) | fem. sing. | Parallel form with *Martillo de Guerra* (Warhammer). |
+| Greatsword | Mandoble | Espadón (valid fallback, regional); Espada Grande (rejected: bland) | masc. sing. | |
+
+### Adventuring Equipment
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Adventuring Equipment (H2) | Equipo de Aventura | Equipo de Aventurero (valid but emphasises owner not function); Equipamiento (rejected: heavier) | masc. sing. | H2. |
+| Bedroll | Saco de Dormir | Estera (rejected: woven mat narrow); Petate (rejected: regional/military) | masc. sing. | Capitalised as gear item. |
+| Climbing Gear | Equipo de Escalada | — | masc. sing. | |
+| Cooking Pot | Olla | Cazo (rejected: smaller saucepan); Caldero (valid fallback) | fem. sing. | |
+| Crowbar | Palanqueta | Pata de Cabra (rejected: user preferred *Palanqueta* — correct burglar's-tool register); Palanca (rejected: too generic — any lever); Alzaprima (rejected: archaic) | fem. sing. | Spain-idiomatic for the small iron pry tool. |
+| Fancy Clothes | Ropa Elegante | Ropas Finas (rejected: literary plural); Vestimenta Refinada (rejected: longer) | fem. sing. (collective) | |
+| Fishing Rod | Caña de Pescar | — | fem. sing. | |
+| Lantern | Farol | Linterna (rejected: modern Spain often means flashlight); Quinqué (rejected: kerosene-period specific) | masc. sing. | |
+| Mountaineering Equipment | Equipo de Montañismo | Equipo de Alpinismo (valid fallback) | masc. sing. | |
+| Rain Cloak | Capa Impermeable | Capa de Lluvia (rejected: less idiomatic) | fem. sing. | |
+| Repair Kit | Kit de Reparación | Estuche de Reparación (valid fallback) | masc. sing. | "Kit" loanword now RAE-accepted. |
+| Smoke Bomb | Bomba de Humo | — | fem. sing. | |
+| Supplies | Suministros | Pertrechos (valid more military); Avíos (rejected: regional/informal) | masc. plural | Capitalised as gear category: *Suministros*. |
+| Tent | Tienda | Tienda de Campaña (longer, more unambiguous); Carpa (rejected: shifts to circus tent in Spain) | fem. sing. | |
+| Torch | Antorcha | Tea (rejected: archaic) | fem. sing. | |
+| Winter Cloak | Capa de Invierno | Capa Abrigada (rejected: drift to "warm cloak" generic) | fem. sing. | |
+
+### Horses and Transportation
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Horses & Transportation (H2) | Caballos y Transporte | Caballos y Vehículos (rejected: vehicles too narrow) | — | H2. |
+| Horses in Combat (H3) | Caballos en combate | — | — | H3. First word only capitalised. |
+| Horse / Horses | Caballo / Caballos | — | masc. sing./pl. | Lowercase in prose; bold-labeled in stat blocks. |
+| Saddle | Silla de Montar | Silla (valid shorthand); Montura (rejected: collision with *montura* = mount itself) | fem. sing. | |
+| Cart | Carro | Carreta (valid more rustic) | masc. sing. | |
+| Wagon | Carromato | Carreta (rejected: assigned to Cart in some traditions); Carro Cubierto (rejected: longer) | masc. sing. | |
+| Carriage | Carruaje | Coche (rejected: anachronistic — "car"); Berlina (rejected: specific aristocratic style) | masc. sing. | |
+| Horse Armor | Armadura para Caballos | Armadura Equina (rejected: clinical) | fem. sing. (collective) | |
+| Caparison | Caparazón | Gualdrapa (valid more historically accurate); Telliz (rejected: archaic) | masc. sing. | More recognisable than the technically-accurate *gualdrapa*. |
+| Horse Feed | Forraje | Pienso (valid more modern); Avena (rejected: too specific) | masc. sing. | Covers grass/hay/feed; fits fantasy register. |
+| Spooked / spooked | Espantado / espantado | Asustado (valid fallback, less specific to horses); Encabritado (rejected: rears-up specifically) | masc./fem. adjective | Lowercase in prose; capitalised as game state. |
+| chainmail (horse armor reference) | cota de malla | — | fem. sing. | Inline reference. Standard. |
+| plate barding | barda completa | barda de placas (rejected: redundant); armadura de placas equina (rejected: longer) | fem. sing. | *Barda* is the historical word for horse plate armor. |
+
+### Combat / Mechanic Terms (additions)
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| killing blows | golpes mortales | muertes (rejected: counts deaths in general); ejecuciones (rejected: implies coup-de-grace) | masc. plural (collective) | Lowercase in prose. Cross-file: combat.md, careers-skills.md. |
+| lethal combat | combate letal | combate a muerte (valid fallback); combate mortal (rejected: ambiguous) | masc. sing. | Lowercase in prose. |
+| Disadvantage | Desventaja | Penalización (rejected: shifts to flat numeric); Hándicap (rejected: anglicism) | fem. sing. | Capitalised as named mechanic: *con Desventaja*. **Distinct from Impaired/Mermado** — Disadvantage on a Save means roll twice take lower; Mermado/Impaired is a status that downgrades attack dice. |
 
 ---
 
