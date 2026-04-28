@@ -58,7 +58,7 @@ Espadas a sueldo —tal vez agentes al servicio del rey—, los espías y los as
 **Habilidades:**
 
 - **Combate**: Especialización en Perforante, Desenvaine Rápido, Golpes Salvajes, Visión de Túnel
-- **Trucos y Subterfugios**: Escapista, Maestro del Disfraz, Resistencia al Veneno, Envenenador, Maestría del Escondite, Vigilancia
+- **Tretas y Subterfugios**: Escapista, Maestro del Disfraz, Resistencia al Veneno, Envenenador, Maestría del Escondite, Vigilancia
 
 **Baratija (d4):** 1. Moneda manchada de sangre 2. Vial con un líquido verdoso 3. Trozo de papel con un nombre incompleto 4. Mechón de cabello perfumado
 
@@ -94,7 +94,7 @@ Los indigentes son mendigos, vagabundos o gentes errantes que deambulan sin rumb
 
 - **Combate**: Alerta, Juego de Pies
 - **Socialización**: Amigos en los Bajos Fondos, Regateador
-- **Trucos y Subterfugios**: Forzador de Cerraduras, Maestro del Disfraz, Carterista, Calderilla, Maestría del Escondite, Sutil, Vigilancia
+- **Tretas y Subterfugios**: Forzador de Cerraduras, Maestro del Disfraz, Carterista, Calderilla, Maestría del Escondite, Sutil, Vigilancia
 - **Exploración**: Carroñero, Sabueso
 
 **Baratija (d4):** 1. Guante deshilachado sin dedos 2. Cuenco de mendigar de madera roto 3. Trozo gastado de manta con remiendos 4. Moneda con un agujero en el centro, llevada como collar
@@ -114,7 +114,7 @@ Los granjeros viven en las afueras de la ciudad, pero a menudo a menos de medio 
 - **Aliados y Moral**: Afinidad Animal, Compañero Animal
 - **Conocimiento**: Cocinero, Mañoso, Herborista, Leñador
 - **Exploración**: Maestría con Monturas, Experto en Supervivencia
-- **Trucos y Subterfugios**: Resistencia al Veneno
+- **Tretas y Subterfugios**: Resistencia al Veneno
 
 **Baratija (d4):** 1. Espiga seca de trigo atada con un lazo rojo 2. Vaca pequeña tallada en madera 3. Puñado de semillas secas en una bolsita 4. Trozo desgastado de sombrero de espantapájaros
 
@@ -153,7 +153,7 @@ El cazador es un maestro a la hora de seguir presas por las tierras salvajes y l
 - **Esotérico y Arcano**: Sentidos Agudizados, Visión Nocturna, Olfato Sensible
 - **Conocimiento**: Cocinero, Herborista, Leñador
 - **Exploración**: Maestría con Monturas, Explorador, Escalador Hábil, Experto en Supervivencia, Despistador, Rastreador, Maestro de Trampas
-- **Trucos y Subterfugios**: Resistencia al Veneno, Envenenador
+- **Tretas y Subterfugios**: Resistencia al Veneno, Envenenador
 
 **Baratija (d4):** 1. Garra de una bestia salvaje 2. Manojo de tendones de animal 3. Punta de flecha de pedernal mellada 4. Mechón de pelaje de una criatura legendaria
 
@@ -226,7 +226,7 @@ Los juglares recorren el mundo compartiendo canciones, historias y música. Sus 
 - **Aliados y Moral**: Habilidades Impresionantes, Inspirador, Mediador, Provocador, Palabras Inspiradoras, Cantor
 - **Combate**: Postura Defensiva
 - **Socialización**: Juerguista, Labia, Mundano
-- **Trucos y Subterfugios**: Maestro del Disfraz, Oportunista, Calderilla
+- **Tretas y Subterfugios**: Maestro del Disfraz, Oportunista, Calderilla
 - **Exploración**: Sabueso
 
 **Baratija (d4):** 1. Cuerda de laúd rota 2. Pluma del sombrero de un bufón 3. Jirón con la letra de una canción famosa 4. Zapatilla de baile gastada
@@ -285,7 +285,7 @@ Una vez consideraste tu hogar los ríos, los lagos y los mares de este reino. Es
 - **Combate**: Pendenciero, Juego de Pies
 - **Exploración**: Acróbata, Marinería, Escalador Hábil
 - **Socialización**: Amigos en los Bajos Fondos
-- **Trucos y Subterfugios**: Oportunista
+- **Tretas y Subterfugios**: Oportunista
 
 **Baratija (d4):** 1. Brújula curtida por la intemperie 2. Trozo de madera de deriva con forma de barca 3. Esquina hecha jirones de un mapa 4. Collar de conchas marinas
 
@@ -303,7 +303,7 @@ Investigadores y maestros, los escribas son personas instruidas y conocedoras de
 
 - **Esotérico y Arcano**: Tercer Ojo
 - **Conocimiento**: Burócrata, Erudito, Bibliotecario, Maestro del Saber
-- **Trucos y Subterfugios**: Falsificador
+- **Tretas y Subterfugios**: Falsificador
 
 **Baratija (d4):** 1. Pluma con la punta rota 2. Tintero a medio usar 3. Trozo de pergamino con un símbolo misterioso 4. Sello de lacre
 
@@ -342,7 +342,7 @@ Ya fuera como carterista, charlatán, timador, salteador o estafador, te las arr
 - **Esotérico y Arcano**: Visión Nocturna
 - **Exploración**: Acróbata, Escalador Hábil, Despistador, Maestro de Trampas
 - **Socialización**: Amigos en los Bajos Fondos, Regateador, Acceso al Mercado
-- **Trucos y Subterfugios**: Escapista, Forzador de Cerraduras, Oportunista, Carterista, Maestría del Escondite, Sutil, Vigilancia
+- **Tretas y Subterfugios**: Escapista, Forzador de Cerraduras, Oportunista, Carterista, Maestría del Escondite, Sutil, Vigilancia
 
 **Baratija (d4):** 1. Ganzúa con la punta torcida 2. Saquito con monedas falsas 3. Antifaz negro con un desgarrón 4. Anillo robado con un escudo desconocido
 
@@ -363,7 +363,7 @@ Los trotamundos han presenciado migraciones de manadas más vastas que los bosqu
 - **Esotérico y Arcano**: Sentidos Agudizados, Sentido Mágico, Olfato Sensible
 - **Exploración**: Explorador, Espeleólogo, Experto en Supervivencia, Despistador, Rastreador, Conocedor de Tierras
 - **Conocimiento**: Cocinero, Herborista
-- **Trucos y Subterfugios**: Escapista, Resistencia al Veneno, Envenenador, Sutil
+- **Tretas y Subterfugios**: Escapista, Resistencia al Veneno, Envenenador, Sutil
 
 **Baratija (d4):** 1. Piedra lisa, bien viajada 2. Trozo de un mapa antiguo y roto 3. Colección de monedas extranjeras 4. Pluma de una tierra lejana
 
@@ -479,7 +479,7 @@ Las Habilidades se agrupan en unas cuantas categorías amplias para facilitar la
 | Labia          | Puedes convencer a otros para que hagan cosas por ti, dentro de lo razonable. |
 | Mundano              | Puedes invitarte a casi cualquier fiesta, ceremonia o función similar. |
 
-### Trucos y Subterfugios
+### Tretas y Subterfugios
 
 | **Nombre**           | **Descripción**                                              |
 | ------------------ | ------------------------------------------------------------ |
