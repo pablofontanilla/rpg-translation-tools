@@ -876,6 +876,20 @@ Catalog of weapons in the *Example Weapons* H2. Capitalised in table cells (prop
 | lethal combat | combate letal | combate a muerte (valid fallback); combate mortal (rejected: ambiguous) | masc. sing. | Lowercase in prose. |
 | Disadvantage | Desventaja | Penalización (rejected: shifts to flat numeric); Hándicap (rejected: anglicism) | fem. sing. | Capitalised as named mechanic: *con Desventaja*. **Distinct from Impaired/Mermado** — Disadvantage on a Save means roll twice take lower; Mermado/Impaired is a status that downgrades attack dice. |
 
+### Resources (chapter)
+
+Canonical home for `resources.md`: chapter title, subsection labels, link-text descriptors. The chapter is a short link directory (character sheets, skill selector tool, other-language translations) — no game mechanics introduced here.
+
+| English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
+|---|---|---|---|---|
+| Resources (chapter title) | Recursos | Material adicional (rejected: drifts to "additional material"); Recursos del juego (rejected: redundant) | masc. plural (sing. *Recurso*) | H1 + front-matter `title:`. Capitalised as chapter title. Lowercase as common noun in prose. Permalink `/resources` left unchanged. The earlier rejection of *Recursos y Tablas* under *Tools & Tables* was specific to that chapter title; does not block *Recursos* here. Cross-file: resources.md (canonical). |
+| Character Sheet / Character Sheets | Hoja de personaje | Ficha de personaje (rejected: D&D-ES tradumaqueta tradition, more "form/record" coded than "play sheet") | fem. sing. | **User decision 2026-05-04**: kept singular even where source uses plural (*## Character Sheets*) — H2 renders as *## Hoja de personaje*. Link-text label form: *Hoja de personaje*. Aligns with Cairn ES *hoja de personaje*. Cross-file: resources.md. |
+| Form-fillable (descriptor) | rellenable | editable (rejected: too generic); interactiva (rejected: drifts to "interactivity") | invariable adjective | Lowercase parenthetical inside link text: *Hoja de personaje (rellenable)*. RAE-recognised. Cross-file: resources.md. |
+| Google Spreadsheet (descriptor) | Hoja de cálculo de Google | Hoja de cálculo (Google) (rejected: parenthetical reads as "made on Google" not product name); Google Spreadsheet (rejected: keeps brand English, mixes registers) | fem. sing. | Inside link text: *Hoja de personaje (Hoja de cálculo de Google)*. *Google* capitalised as brand. Cross-file: resources.md. |
+| Skill Selector (external tool name) | Selector de Habilidades | Selector de habilidades (rejected: descriptive sentence case loses tool-name reading); Buscador de Habilidades (rejected: drift to "search/find") | masc. sing. (*el Selector*) | Treat as proper-noun tool name in link text. *Habilidades* keeps locked Capitalised game-term surface. Cross-file: resources.md, careers-skills.md (referenced). |
+| Translations (H2) | Traducciones | — | fem. plural | Sentence-case H2: *## Traducciones*. Cross-file: resources.md. |
+| Brazilian Translation (link text) | Traducción al portugués brasileño | Traducción al portugués (Brasil) (valid fallback, parenthetical regional tag); Traducción brasileña (rejected: less precise — the language is portuguese, not "brazilian") | fem. sing. | Link-text label inside list item under *Traducciones*. Names actual target language + regional variety. Cross-file: resources.md. |
+
 ---
 
 ## File Register
