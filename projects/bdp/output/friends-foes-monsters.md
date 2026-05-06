@@ -138,7 +138,7 @@ Un guerrero élfico de élite...
 
 ## Otros Aventureros
 
-Usa lo siguiente para crear rápidamente a un aventurero rival o a un posible asalariado:
+Usa lo siguiente para crear rápidamente a un aventurero rival o a un posible ayudante a sueldo:
 
 ### Características
 
@@ -193,7 +193,7 @@ Interpreta los resultados como prefieras (o tira 1d6 para ver hasta qué punto c
 
 ### ¿Por qué están aquí ahora?
 
-Omite lo siguiente al crear a un posible asalariado.
+Omite lo siguiente al crear a un posible ayudante a sueldo.
 
 | **1d10** | **Razón**                                         |
 | -------- | ------------------------------------------------- |

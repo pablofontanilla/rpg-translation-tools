@@ -56,7 +56,7 @@ Véase [Curación y Recuperación](/rules#healing--recovery).
 
 La ayuda puede adoptar diversas formas.
 
-Los **Asalariados de asentamiento** se contratan y se despliegan en asentamientos. No participan en combate, sino que llevan a cabo su tarea y rinden cuentas, o pueden ser visitados más adelante. Estos asalariados también pueden reclutarse para vivir en el asentamiento o la fortificación del grupo.
+Los **Ayudantes de asentamiento** se contratan y se despliegan en asentamientos. No participan en combate, sino que llevan a cabo su tarea y rinden cuentas, o pueden ser visitados más adelante. Estos ayudantes también pueden reclutarse para vivir en el asentamiento o la fortificación del grupo.
 
 - Los mensajeros pueden hacer llegar información importante a personas de otros asentamientos.
 - Los espías pueden rastrear y vigilar a personas de interés, verificar o plantar rumores e interceptar mensajes.
@@ -64,18 +64,18 @@ Los **Asalariados de asentamiento** se contratan y se despliegan en asentamiento
 - Los traductores e intérpretes pueden ayudar con las barreras del idioma.
 - Los sabios pueden responder preguntas sobre el mundo mediante investigación, a un coste.
 
-Los **Asalariados de travesía** viajan junto al grupo a las tierras salvajes, pero no entran en mazmorras. Son algo más caros que los asalariados de asentamiento.
+Los **Ayudantes de travesía** viajan junto al grupo a las tierras salvajes, pero no entran en mazmorras. Son algo más caros que los ayudantes de asentamiento.
 
 - Los guías locales pueden indicar las mejores rutas a los puntos de interés.
 - Los porteadores pueden transportar provisiones y equipo (8 espacios por porteador), pero no luchan, salvo para defenderse en caso de peligro.
 - Los secuaces están entrenados para combatir amenazas «normales» como personas y fauna. Están moderadamente armados, pero pueden asustarse ante los monstruos.
 
-Los **Asalariados de mazmorra** son aquellos lo bastante valientes como para aventurarse en mazmorras junto al grupo. Además del pago habitual, pueden pedir una parte del botín.
+Los **Ayudantes de mazmorra** son aquellos lo bastante valientes como para aventurarse en mazmorras junto al grupo. Además del pago habitual, pueden pedir una parte del botín.
 
 - Los portadores de antorcha llevarán las fuentes de luz, las provisiones y el botín. Van ligeramente armados, con una mochila de 6 espacios. No se pondrán en peligro voluntariamente yendo en cabeza ni luchando más allá de la defensa propia.
 - Los aventureros compañeros son similares a los PJ y resultan personajes auxiliares útiles. Véase [Otros Aventureros](/friends-foes-monsters#other-adventurers) para saber cómo tirar sus estadísticas y equipo.
 
-Los **Asalariados de guerra** se contratan para proteger o atacar fortificaciones, patrullar las tierras salvajes y, en general, hacer la guerra. Actúan como un [destacamento](/combat#many-attackers-detachments), y un único destacamento se compone de unos 10 hombres. Un ejemplo de bloque de estadísticas sería:
+Los **Ayudantes de guerra** se contratan para proteger o atacar fortificaciones, patrullar las tierras salvajes y, en general, hacer la guerra. Actúan como un [destacamento](/combat#many-attackers-detachments), y un único destacamento se compone de unos 10 hombres. Un ejemplo de bloque de estadísticas sería:
 
 - **Pelotón de Tropas**. 4 Protección contra Golpes (PG), 1 de Armadura, Fuerza (FUE) 12, Destreza (DES) 12, Voluntad (VOL) 10. *Destacamento*. Espada Larga (d8) y arco (d6).
 
@@ -107,5 +107,5 @@ Se han escrito muchos libros sobre asentamientos, ciudades, reinos y juego a niv
 
 - [**Downtime in Zyan**](https://ben-laurence.itch.io/downtime-in-zyan), de Ben Laurence, sobre tiempo libre y procedimientos. El sistema de *Tareas Complejas* está inspirado en este libro, por lo que muchos procedimientos aquí encajan bien con *Bloqueo, Esquiva, Parada*.
 - [**On Downtime and Demesnes**](https://www.drivethrurpg.com/en/product/297829/on-downtime-and-demesnes-basic-d-d), de Courtney C. Campbell, sobre actividades de tiempo libre, rol político, construcción de edificios y mucho más.
-- [**Gig Economy**](https://www.drivethrurpg.com/en/product/399614/gig-economy), de Colin Sproule, sobre numerosos asalariados PNJ interesantes.
-- [**Demesnes & Domination**](https://www.drivethrurpg.com/en/product/445532/demesnes-domination) y [**Medieval Mercenaries**](https://www.drivethrurpg.com/en/product/478570/medieval-mercenaries), de Bryan Larkin, sobre un análisis extenso de fortificaciones, dominios y asalariados.
+- [**Gig Economy**](https://www.drivethrurpg.com/en/product/399614/gig-economy), de Colin Sproule, sobre numerosos ayudantes a sueldo PNJ interesantes.
+- [**Demesnes & Domination**](https://www.drivethrurpg.com/en/product/445532/demesnes-domination) y [**Medieval Mercenaries**](https://www.drivethrurpg.com/en/product/478570/medieval-mercenaries), de Bryan Larkin, sobre un análisis extenso de fortificaciones, dominios y ayudantes a sueldo.
