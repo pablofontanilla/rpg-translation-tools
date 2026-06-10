@@ -10,6 +10,8 @@ Each entry is a Markdown table row under a section header grouping terms alphabe
 
 ### Term Entry Format
 
+Column headers name the actual language pair (examples below are from the EN→ES BDP project):
+
 ```markdown
 | English Term | Spanish Term | Rejected Alternatives | Gender/Number | Usage Notes |
 |---|---|---|---|---|
@@ -18,8 +20,8 @@ Each entry is a Markdown table row under a section header grouping terms alphabe
 ```
 
 Fields:
-- **English Term** — the source term exactly as it appears (capitalised if a proper-noun game term)
-- **Spanish Term** — the approved translation; capitalised to match source convention if applicable
+- **Source Term** — the source term exactly as it appears (capitalised if a proper-noun game term)
+- **Target Term** — the approved translation; capitalised to match source convention if applicable
 - **Rejected Alternatives** — 1-3 alternatives considered, each with a one-line rationale
 - **Gender/Number** — grammatical gender and default number (for agreement)
 - **Usage Notes** — capitalisation convention, plural form if irregular, special contexts, dice notation passthrough, etc.
@@ -28,7 +30,7 @@ Fields:
 
 ## File Register Format
 
-The File register tracks the active grammatical gender assignment per `.md` file, following the alternation scheme in `translation-rules.md`.
+The File register tracks the active grammatical gender assignment per `.md` file, following the alternation scheme in `translation-rules.md`. Only needed if the project defines a gendered-language scheme — skip it otherwise.
 
 Add a section to GLOSSARY.md:
 
@@ -45,9 +47,8 @@ Add a section to GLOSSARY.md:
 ```
 
 Rules:
-- Gender alternates in `nav_order` sequence, starting with masculine for nav_order 1
-- `index.md` (no nav_order) is assigned — (uses neutral/no generic passages)
-- **Warden** is always *la Guardiana* (feminine), regardless of file gender
+- The alternation scheme itself (what alternates, in what order) and any fixed-gender terms are defined in the project's `translation-rules.md` (BDP example: alternation in `nav_order` sequence starting masculine; **Warden** always *la Guardiana* regardless of file gender)
+- Files with no nav_order / no generic passages are assigned — (no gender needed)
 - Once assigned, a file's gender does not change
 - When translating a file, check this register first and apply its gender throughout
 
@@ -88,8 +89,8 @@ Rules for proposals:
 
 Before translating any game term:
 
-1. Search GLOSSARY.md for the English term (case-insensitive search, but honour capitalisation in output)
-2. If found: use the approved Spanish Term exactly as written
+1. Search GLOSSARY.md for the source term (case-insensitive search, but honour capitalisation in output)
+2. If found: use the approved target term exactly as written
 3. If not found: use `[MISSING: term]` as a placeholder in the translation AND add the term to your list of missing terms to pass to the Glossary Verifier
 4. Never improvise a translation for an unlisted game term
 

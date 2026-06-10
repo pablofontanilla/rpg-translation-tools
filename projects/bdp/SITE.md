@@ -6,7 +6,7 @@ Deployed Jekyll site for the Spanish translation. This file is the operational r
 
 | What | Path | Notes |
 |------|------|-------|
-| Deployed repo working copy | `projects/bdp/site/` | Local clone of the deployed repo. Has its own `.git` (separate from this monorepo). |
+| Deployed repo working copy | `projects/bdp/site/` | Local clone of the deployed repo. Has its own `.git` (separate from this monorepo). Not present after a fresh clone of this repo — get it with `git clone https://github.com/bloqueo-esquiva-parada/bloqueo-esquiva-parada.github.io.git projects/bdp/site`. |
 | Translation output | `projects/bdp/output/` | Pipeline writes here. Copied into `site/` once at scaffold time. **Now diverges if `site/` is edited directly.** See "Source of truth" below. |
 | Original (English) source | `projects/bdp/source/` → `Block-Dodge-Parry-SRD-2/` | Symlinked. Reference only. |
 
@@ -36,7 +36,7 @@ Deployed Jekyll site for the Spanish translation. This file is the operational r
 
 ## Build / preview locally
 
-Requires Ruby 3.3 (system Ruby 2.6 won't work).
+Requires Ruby 3.3 (macOS system Ruby 2.6 won't work). The `PATH` line below is for a Homebrew install on macOS — adjust for your platform.
 
 ```sh
 export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"

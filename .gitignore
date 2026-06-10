@@ -1,8 +1,5 @@
-# Source SRD — tracked in its own repo; translated output lives in its es-translation branch
+# Source SRDs — tracked in their own repos, cloned locally; see README.md Setup
 Block-Dodge-Parry-SRD-2/
 
 # macOS
 .DS_Store
-
-# Temporary translation workspace
-/tmp/bdp-translation-workspace/

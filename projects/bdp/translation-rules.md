@@ -41,7 +41,7 @@ BDP is a Cairn derivative. The Cairn Spanish fan translation is the alignment ta
 - If a passage becomes awkward under the assigned gender, reword rather than switch.
 
 ## Output format
-- Default output: **side-by-side EN/ES in a markdown table or two-column layout** for review, preserving source markdown formatting (headers, lists, bold, links, front matter) on the Spanish side.
+- Output: **pure translated Markdown that mirrors the source structure exactly** — same headings, lists, tables, and code blocks in the same order and nesting. (Early sessions used a side-by-side EN/ES review table; that format was retired once the pipeline's independent review made it redundant.)
 - Keep Jekyll front matter keys in English (`title:`, `nav_order:`, `parent:`); translate only the values.
 - Do not modify links, image paths, or file names unless I explicitly ask.
 
