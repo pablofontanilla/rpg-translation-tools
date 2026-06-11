@@ -1,3 +1,8 @@
+# Each translation project is its own git repo, cloned under projects/ — see README.md.
+# Only the template is tracked here.
+projects/*
+!projects/_template/
+
 # Source SRDs — tracked in their own repos, cloned locally; see README.md Setup
 Block-Dodge-Parry-SRD-2/
 

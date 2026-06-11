@@ -23,7 +23,7 @@ The `rpg-translation` skill (in `.claude/skills/`) runs a multi-phase pipeline o
 | 3. Revision | The translator applies the review feedback |
 | 4. Delivery | Lead spot-checks and writes the final file to `projects/<slug>/output/` |
 
-Each translation project lives in `projects/<slug>/` and carries its own configuration, so the same skill serves any source/target language pair.
+Each translation project lives in `projects/<slug>/` **as its own git repository** — `projects/*` is gitignored here (only the template is tracked), so several projects can sit side by side, each committing its glossary, progress, and translated output to its own remote while sharing one copy of the tools.
 
 ## Setup
 
@@ -49,7 +49,13 @@ You need [Claude Code](https://code.claude.com/docs/en/overview) installed. No p
 
    Without it the skill still works — the lead session absorbs the translator/reviewer roles itself (slower per file, same checks; this was in fact how many BDP chapters were done).
 
-3. **Get the source material.** Source texts are not committed here (they belong to their own repos/licenses). For the BDP project, clone the SRD into the repo root so the `projects/bdp/source` symlink resolves:
+3. **Clone the project(s) you'll work on into `projects/`.** For the BDP Spanish translation:
+
+   ```sh
+   git clone https://github.com/pablofontanilla/bdp-translation-es.git projects/bdp
+   ```
+
+4. **Get the source material.** Source texts are not committed in project repos (they belong to their own repos/licenses). For BDP, clone the SRD into the tools repo root so the `projects/bdp/source` symlink resolves:
 
    ```sh
    git clone https://github.com/lars1808/Block-Dodge-Parry-SRD-2.git
@@ -57,11 +63,14 @@ You need [Claude Code](https://code.claude.com/docs/en/overview) installed. No p
 
 ## Start your own translation project
 
-1. Copy the template:
+1. Create an empty repo for your project (on GitHub or anywhere) and clone it into `projects/`:
 
    ```sh
-   cp -r projects/_template projects/<your-slug>
+   git clone <your-project-repo-url> projects/<your-slug>
+   cp projects/_template/* projects/<your-slug>/
    ```
+
+   Your project's commits (glossary decisions, progress, translated files) go to its own repo; the tools repo never sees them.
 
 2. Fill in `projects/<your-slug>/translation-rules.md` — source/target language, register rules, terminology policy, anything the translator must obey. The template walks you through it. This file is the *only* place language-specific rules live; the skill reads it at runtime.
 
@@ -82,24 +91,24 @@ You need [Claude Code](https://code.claude.com/docs/en/overview) installed. No p
 ```
 .claude/skills/rpg-translation/   The translation pipeline skill (+ reference docs)
 projects/
-  _template/                      Starting point for a new translation project
-  bdp/                            Block, Dodge, Parry v2 → Spanish (complete)
-    translation-rules.md          Register, terminology and formatting rules
-    GLOSSARY.md                   ~500 approved terms with rationale and rejected alternatives
-    PROGRESS.md                   Status tracker
-    HISTORY.md                    Full session-by-session log and decisions record
-    SITE.md                       How the deployed Jekyll site is operated
-    output/                       The 21 translated chapters
+  _template/                      Starting point for a new translation project (tracked here)
+  <slug>/                         Your project clones — each its own git repo, gitignored here
 docs/research/                    Background research (skill ecosystem survey,
                                   a 40-year history of "hireling" in Spanish RPGs, …)
 CLAUDE.md                         Instructions Claude Code loads in this repo
 ```
 
+A project repo contains `translation-rules.md` (register/terminology policy), `GLOSSARY.md`
+(approved terms — the single source of truth), `PROGRESS.md`, `HISTORY.md` (session log +
+decisions), and `output/` (the translated files). Worked example:
+[bdp-translation-es](https://github.com/pablofontanilla/bdp-translation-es) — the complete
+Block, Dodge, Parry v2 → Spanish project (~500-term glossary, 21 chapters).
+
 ## Licensing
 
 - The **tooling** in this repository (skill, templates, docs) is MIT licensed — see `LICENSE`.
-- The **translated content** in `projects/bdp/output/` is a derivative of the
-  [Block, Dodge, Parry v2 SRD](https://github.com/lars1808/Block-Dodge-Parry-SRD-2)
-  by Lars Huijbregts / Dice Goblin Games, and is therefore licensed
-  [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) like the original.
-- Translations you produce of **other** works carry whatever license those works require. Check before you publish.
+- **Translated content lives in each project's own repo and carries the source text's license.**
+  For example, [bdp-translation-es](https://github.com/pablofontanilla/bdp-translation-es) is a
+  derivative of the CC-BY-SA 4.0 BDP SRD and is therefore
+  [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) itself. Check your source's
+  license before you publish.

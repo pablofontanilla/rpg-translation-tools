@@ -379,6 +379,17 @@ Translator receives Task 4 via SendMessage with paths to review-feedback.md and 
 
 Mark the translated file as complete in `projects/<slug>/PROGRESS.md` (filling in the Gender column for this file, if the project tracks one).
 
+### 4.4 Commit Session Results
+
+If `projects/<slug>/` is its own git repository (it normally is — check for `projects/<slug>/.git`):
+
+1. From inside `projects/<slug>/`, stage exactly this session's files: the new `output/<filename>`, `GLOSSARY.md`, `PROGRESS.md`, and `HISTORY.md` if updated. Prefer named paths over `git add .`.
+2. Commit with a message naming the translated file, e.g. `Translate combat.md (34 new glossary entries)`.
+3. Do NOT push unless the user asks.
+4. Note: the project repo's remote is separate from the tools repo — never commit project files in the tools repo.
+
+If the project directory is not a git repository, skip this step silently.
+
 ---
 
 ## Anti-Fabrication Rules (apply at all phases)
