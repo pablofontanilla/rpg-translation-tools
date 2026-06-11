@@ -36,7 +36,7 @@ docs/research/            Background research documents
 
 **Verify before running:** `projects/<slug>/` may not be cloned yet (it's gitignored), and `projects/<slug>/source/` may be a symlink to a repo that isn't cloned yet. If either doesn't resolve, tell the user what to clone (see `README.md` Setup) instead of proceeding.
 
-**After a translation session:** Commit the session's changes (output file, `GLOSSARY.md`, `PROGRESS.md`, `HISTORY.md`) inside the project's repo — see the skill's Phase 4. Do not push unless the user asks.
+**After a translation session:** Commit the session's changes (output file, `GLOSSARY.md`, `PROGRESS.md`, `HISTORY.md`) inside the project's repo — see the skill's Phase 5. Do not push unless the user asks.
 
 **Adding a new project:** The user creates an empty repo and clones it to `projects/<slug>/`; copy `projects/_template/*` into it, fill in `translation-rules.md`, and add a row to the table above (the row, in this repo, is the only trace the project leaves here).
 
