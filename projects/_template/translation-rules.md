@@ -46,6 +46,10 @@ content makes independent choices." Delete this section if not applicable. -->
 ## Terminology rules
 
 <!-- Typical decisions:
+- Term detection: how does the skill recognise a glossary-needing term in THIS source?
+  Default for English sources: capitalised game terms. Other languages need other criteria
+  (German capitalises every noun; some sources don't capitalise game terms at all) — also
+  list recurring lowercase mechanics vocabulary (e.g. "round", "save") that needs entries.
 - Are game terms translated, or kept as source-language loanwords?
 - What happens to ability-score abbreviations (STR/DEX/...)? Translated abbreviations need
   a first-use-per-page expansion rule.

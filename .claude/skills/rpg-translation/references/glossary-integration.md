@@ -56,7 +56,7 @@ Rules:
 
 ## Proposal Protocol
 
-When the Glossary Verifier encounters a game term not in GLOSSARY.md, it creates a **proposal**, NOT a committed entry.
+When a game term has no GLOSSARY.md entry (found during the skill's Phase 1 scan, or as a late discovery during translation), it gets a **proposal**, NOT a committed entry.
 
 ### Proposal Format
 
@@ -85,13 +85,13 @@ Rules for proposals:
 
 ---
 
-## Glossary Query Process (for translator)
+## Glossary Query Process (during translation)
 
-Before translating any game term:
+Most terms are settled in the skill's Phase 1, before translation starts. While translating:
 
 1. Search GLOSSARY.md for the source term (case-insensitive search, but honour capitalisation in output)
 2. If found: use the approved target term exactly as written
-3. If not found: use `[MISSING: term]` as a placeholder in the translation AND add the term to your list of missing terms to pass to the Glossary Verifier
+3. If not found (a **late discovery** the Phase 1 scan missed): use `[MISSING: term]` as a placeholder in the translation AND add the term to the late-discoveries list — proposals for these are drafted and presented for user mini-approval during review (skill Phase 3), then filled in during revision
 4. Never improvise a translation for an unlisted game term
 
 Do not re-justify or re-discuss existing glossary entries unless flagging a proposed revision (see below).
@@ -117,17 +117,17 @@ At the end of each translation session, output:
 ## Session Glossary Summary — [filename] — [date]
 
 ### New Entries Approved This Session
-| English | Spanish | Gender |
+| Source | Target | Gender |
 |---|---|---|
 | ... | ... | ... |
 
 ### Pending Proposals (awaiting approval)
-| English | Recommendation | Status |
+| Source | Recommendation | Status |
 |---|---|---|
 | ... | ... | awaiting |
 
 ### Revision Proposals
-| English | Current Entry | Proposed Change | Status |
+| Source | Current Entry | Proposed Change | Status |
 |---|---|---|---|
 
 ### File Register Updates
