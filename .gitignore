@@ -8,3 +8,7 @@ Block-Dodge-Parry-SRD-2/
 
 # macOS
 .DS_Store
+
+# Skill smoke-test output against the fixture project — disposable
+tests/fixture/output/
+tests/fixture/.translation-work/
