@@ -84,16 +84,17 @@ RPG stat blocks are formatted sections with ability scores, weapon entries, or m
 - Do not merge or split paragraphs
 - Do not add paragraphs not in the source
 
-## Structural Report (mandatory for translator)
+## Verification
 
-Before submitting work, write a brief structure audit:
+Compliance with these rules is verified deterministically — not by re-reading:
 
 ```
-Headings: N source → N translation (MATCH / MISMATCH)
-Tables: N tables — [list each: source R×C → translation R×C (MATCH/MISMATCH)]
-Lists: N lists preserved (MATCH / any MISMATCH noted)
-Code blocks: N copied verbatim
-Front matter: keys preserved (YES/NO)
+python3 .claude/skills/rpg-translation/scripts/check_structure.py SOURCE.md TRANSLATION.md
 ```
 
-Any MISMATCH is a critical issue — fix before submitting.
+The script checks front matter keys and invariant values, heading levels and anchor IDs,
+table dimensions and alignment markers, list types and nesting, code blocks and code spans,
+dice notation, Jekyll/Liquid syntax, HTML comments, link/image URLs, and per-section
+paragraph counts. Any `[FAIL]` is a critical issue — fix and re-run until it passes. These
+prose rules remain the specification the script implements; consult them when a failure
+needs interpreting.
