@@ -6,7 +6,7 @@ These rules apply to every translator and reviewer. Violations are CRITICAL issu
 
 Front matter is the YAML block between `---` delimiters at the top of the file.
 
-- **Preserve ALL keys in English** (`title:`, `nav_order:`, `parent:`, `layout:`, `has_children:`, `grand_parent:`, etc.)
+- **Preserve ALL keys in the source language** (`title:`, `nav_order:`, `parent:`, `layout:`, `has_children:`, `grand_parent:`, etc.)
 - **Translate only the VALUES** of `title:` and `parent:` (and `grand_parent:` if present)
 - **Never translate or modify**: `nav_order:`, `layout:`, `has_children:`, `permalink:`, numeric values, boolean values
 
@@ -67,7 +67,7 @@ RPG stat blocks are formatted sections with ability scores, weapon entries, or m
 - Preserve the format (table stays a table, definition list stays a definition list)
 - Translate labels and flavour text; **never translate** dice notation, numeric values, or ability abbreviations
 - Preserve: `d4`, `d6`, `d8`, `d10`, `d12`, `d20`, `2d6`, etc. — copy exactly
-- Preserve: `STR`, `DEX`, `WIL` — copy exactly; surface the Spanish full name (Fuerza/Destreza/Voluntad) on **first use per page** only, in parentheses: `STR (Fuerza)`
+- Ability abbreviations (`STR`, `DEX`, `WIL`, …): follow the project's `translation-rules.md` — either copy exactly or use the project's translated abbreviations, surfacing the full target-language name on **first use per page** only, in parentheses (BDP example: STR → FUE, first use *Fuerza (FUE)*)
 
 ## Jekyll / Just the Docs Special Syntax
 

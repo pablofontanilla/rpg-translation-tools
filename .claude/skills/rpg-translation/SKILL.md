@@ -5,13 +5,17 @@ description: "Multi-agent pipeline for translating RPG tabletop SRD Markdown fil
 
 # RPG Translation — Multi-Agent Pipeline
 
-Translates a single RPG Markdown file from English to the project's target language, using the project's GLOSSARY.md as the single source of truth for terminology. Produces a reviewed, glossary-compliant translated Markdown file that mirrors the source structure exactly.
+Translates a single RPG Markdown file from the project's source language to its target language, using the project's GLOSSARY.md as the single source of truth for terminology. Produces a reviewed, glossary-compliant translated Markdown file that mirrors the source structure exactly.
+
+All language-specific rules (register, punctuation norms, gendered-language scheme, banned forms) live in the project's `translation-rules.md` — the skill itself is language-agnostic. Wherever a spawn prompt below says `[REGISTER_RULES]` or `[GENDER_RULES]`, the Lead substitutes the relevant rules extracted verbatim from `translation-rules.md` during Phase 0.
 
 ## Prerequisites
 
-Agent Teams must be enabled:
+For the full multi-agent pipeline, Agent Teams must be enabled:
 - `~/.claude/settings.json` must have `"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"` under `"env"`, OR
 - `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` exported in the shell profile
+
+**Fallback — single-session mode.** If Agent Teams is unavailable (flag not set, sub-agent limits hit), or the file is small enough that team overhead is disproportionate (≲50 lines), the Lead performs every role inline, in order: first-pass translation → glossary proposals → user approval pause → self-review against ALL reviewer checks below → revision → delivery. Every phase output, check, and the user-approval pause still applies — only the parallelism is lost. (This was standard practice for many files of the first project; see `projects/bdp/HISTORY.md`.)
 
 ## Invocation
 
@@ -33,21 +37,24 @@ Project paths derived by the Lead:
 
 ### 0.1 Read Project Configuration
 
+0. **Sanity check first.** Verify the source file, `translation-rules.md`, and `GLOSSARY.md` all exist before doing anything else. A missing source file usually means `projects/<slug>/source/` is a symlink to a repo that hasn't been cloned — stop and tell the user exactly what to clone and where (see the repo `README.md` Setup section). Do not improvise paths or proceed partially.
 1. Read the source `.md` file completely
 2. Read `projects/<slug>/translation-rules.md` — extract and internalize:
    - Source and target language
-   - Register rules (form of address, regional variety, banned forms)
-   - Gender alternation scheme and the Warden fixed-gender rule
+   - Register rules (form of address, regional variety, banned forms, punctuation norms) — these become `[REGISTER_RULES]` in the spawn prompts
+   - Gendered-language scheme, if the project defines one (alternation rules, fixed-gender terms) — these become `[GENDER_RULES]` in the spawn prompts
    - Capitalisation conventions for game terms
    - Output format: pure translated Markdown that mirrors source structure exactly
 3. Read `projects/<slug>/GLOSSARY.md` — load all approved term entries and the File register
 
-### 0.2 Assign File Gender
+### 0.2 Assign File Gender (only if the project uses a gender-alternation scheme)
+
+Skip this step entirely if `translation-rules.md` defines no gendered-language scheme.
 
 From the File register in GLOSSARY.md:
 - Look up this file's `nav_order` (from its front matter)
 - Check if a gender is already assigned for this file in the register
-- If not assigned: determine based on alternation sequence (masculine for odd nav_order, feminine for even — unless the sequence is already established in the register, in which case continue from the last assigned file)
+- If not assigned: determine per the alternation scheme in `translation-rules.md` (e.g., masculine for odd nav_order, feminine for even — unless the sequence is already established in the register, in which case continue from the last assigned file)
 - Record the assigned gender; it will be passed to the translator
 
 If the file has no `nav_order` (e.g., `index.md`), note it as "no generic passages — no gender assignment needed."
@@ -126,9 +133,7 @@ INPUTS:
 - Target language and all register rules: [PROJECT_TRANSLATION_RULES_PATH]
 - Approved glossary entries: [PROJECT_GLOSSARY_PATH]
 - Structure manifest: /tmp/rpg-translation-workspace/structure-manifest.md
-- Assigned file gender: [ASSIGNED_GENDER] (applies to all generic "a character / a player" passages in this file)
-  - If "no gender assignment": no alternation needed, use natural Spanish
-  - The Warden is always *la Guardiana* regardless of file gender
+- Gender rules for this file: [GENDER_RULES — the project's gendered-language scheme plus this file's assigned gender, or "not applicable" if the project defines none]
 
 TASK — PHASE 1 (First-pass translation):
 
@@ -136,9 +141,9 @@ TASK — PHASE 1 (First-pass translation):
 2. Read ALL approved entries in GLOSSARY.md before translating — do not improvise translations for listed terms
 3. Translate the file from English to the target language following ALL rules in translation-rules.md
 4. Apply glossary entries exactly as written; do NOT re-justify or modify them
-5. For any capitalised game term NOT in the glossary: use `[MISSING: EnglishTerm]` as a placeholder — do not invent a translation
-6. Apply the assigned file gender throughout: all generic "a character / a player / a Warden" passages use the file's assigned gender for agreement (adjectives, participles, possessives, plurals). Exception: Warden is always feminine.
-7. Apply register rules from translation-rules.md rigorously: tú/vosotros, RAE punctuation, no calques, no Latin American regionalisms
+5. For any capitalised game term NOT in the glossary: use `[MISSING: SourceTerm]` as a placeholder — do not invent a translation
+6. Apply the gender rules throughout, if applicable: all generic "a character / a player" passages use the file's assigned gender for agreement (adjectives, participles, possessives, plurals), honouring any fixed-gender terms the project defines
+7. Apply these register rules rigorously: [REGISTER_RULES — form of address, punctuation norms, banned regionalisms and calques, verbatim from translation-rules.md]
 
 OUTPUT FORMAT — pure translated Markdown:
 Produce the full translated file as clean Markdown that mirrors the source structure exactly. No side-by-side table, no source text embedded — just the finished translation ready to ship.
@@ -155,7 +160,7 @@ STRUCTURE PRESERVATION (from references/markdown-preservation.md):
 - Heading levels preserved exactly
 - Inline code backticks: copy verbatim, never translate content
 - Dice notation (d6, 2d4, etc.): copy verbatim
-- Ability abbreviations (STR/DEX/WIL): copy verbatim; first use per page add Spanish full name in parens: STR (Fuerza)
+- Ability abbreviations (STR/DEX/WIL etc.): handle per translation-rules.md — some projects keep them verbatim, others translate them with a first-use-per-page expansion (e.g., BDP: STR → FUE, first use *Fuerza (FUE)*)
 - Jekyll class attributes ({: .note}, etc.): copy verbatim
 - Links: translate text, preserve URLs and paths
 - Tables: same row/column count, same alignment markers
@@ -257,7 +262,7 @@ INPUTS:
 - Structure manifest: /tmp/rpg-translation-workspace/structure-manifest.md
 - Project glossary (now includes approved proposals): [PROJECT_GLOSSARY_PATH]
 - Translation rules: [PROJECT_TRANSLATION_RULES_PATH]
-- Assigned file gender: [ASSIGNED_GENDER]
+- Gender rules for this file: [GENDER_RULES — or "not applicable"]
 
 TASK — systematic review in this priority order:
 
@@ -290,18 +295,19 @@ Flag any deviations, even minor ones (e.g. wrong capitalisation of a proper noun
 Flag any [MISSING: term] placeholders left unfilled.
 
 **5. REGISTER CHECK (major)**
-- Form of address: tú (singular) / vosotros (plural) consistently used per translation-rules.md
-- No Latin American regionalisms (computadora, celular, carro, etc.)
-- No calques (hacer sentido, en orden de, etc.)
-- Natural Spanish syntax: active voice where Spanish favours it, no nominal chain calques
-- RAE punctuation: ¿¡ opening marks present where needed, em-dashes for incises
+Verify every register rule in [REGISTER_RULES], typically:
+- Form of address used consistently per translation-rules.md
+- No banned regionalisms or banned forms
+- No calques from the source language
+- Natural target-language syntax: active voice where the language favours it, no nominal chain calques
+- Target-language punctuation norms applied (e.g., for Spanish: ¿¡ opening marks, em-dashes for incises)
 
-**6. GENDER AGREEMENT CHECK (major)**
-For file gender [ASSIGNED_GENDER]:
+**6. GENDER AGREEMENT CHECK (major — skip if gender rules are "not applicable")**
+Per [GENDER_RULES]:
 - All generic "character / player" passages use the assigned gender
 - Adjectives, participles, possessives, and plurals agree throughout each passage
 - No mid-passage gender switches
-- Warden is always *la Guardiana* (feminine), regardless of file gender
+- Fixed-gender terms rendered per the project's rules regardless of file gender
 
 **7. STYLE CHECK (minor)**
 - Consistent register throughout
@@ -371,7 +377,18 @@ Translator receives Task 4 via SendMessage with paths to review-feedback.md and 
 
 ### 4.3 Update PROGRESS.md
 
-Mark the translated file as complete in `projects/<slug>/PROGRESS.md`, filling in the Gender column for this file.
+Mark the translated file as complete in `projects/<slug>/PROGRESS.md` (filling in the Gender column for this file, if the project tracks one).
+
+### 4.4 Commit Session Results
+
+If `projects/<slug>/` is its own git repository (it normally is — check for `projects/<slug>/.git`):
+
+1. From inside `projects/<slug>/`, stage exactly this session's files: the new `output/<filename>`, `GLOSSARY.md`, `PROGRESS.md`, and `HISTORY.md` if updated. Prefer named paths over `git add .`.
+2. Commit with a message naming the translated file, e.g. `Translate combat.md (34 new glossary entries)`.
+3. Do NOT push unless the user asks.
+4. Note: the project repo's remote is separate from the tools repo — never commit project files in the tools repo.
+
+If the project directory is not a git repository, skip this step silently.
 
 ---
 
