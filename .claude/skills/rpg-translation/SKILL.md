@@ -20,8 +20,10 @@ itself is language-agnostic.
 
 Structure correctness is not a judgement call: it is verified by
 `scripts/check_structure.py` (this skill's directory), which compares source and translation
-against every invariant in `references/markdown-preservation.md`. Run it whenever this
-document says so; a translation is never delivered while the checker fails.
+against every invariant in `references/markdown-preservation.md`. Glossary compliance is
+likewise gated by `scripts/check_glossary.py`, which verifies approved terms, banned forms,
+and `[MISSING:]` placeholders against the project's GLOSSARY.md. Run each checker whenever
+this document says so; a translation is never delivered while either fails.
 
 ## Invocation
 
@@ -30,6 +32,18 @@ The user invokes this skill with a source file path:
 ```
 /rpg-translation projects/bdp/source/combat.md
 ```
+
+An unattended run (headless, cron, or loop driver — no user available to answer
+questions) is marked by appending `unattended`:
+
+```
+/rpg-translation projects/bdp/source/combat.md unattended
+```
+
+Unattended runs never stop to ask anything: missing terms are carried as
+`[MISSING: term]` placeholders and, if any survive to delivery, the file ends in
+**blocked delivery** (Phase 5) instead of shipping. Run Harvest Mode first so the
+glossary is already complete.
 
 Paths the Lead derives from it:
 
@@ -85,6 +99,9 @@ complete glossary.
 6. Record the decisions: add approved entries to the project's `GLOSSARY.md` in the standard
    entry format, and update the File register if a gender was newly assigned this session.
 7. If there were no missing terms, note "No missing terms this session" and continue.
+8. **Unattended runs skip the stop:** do not execute steps 4–6. Save `proposals.md` as
+   usual (the next harvest consumes it), treat every missing term as a late discovery
+   (`[MISSING: term]` during translation), and continue straight to Phase 2.
 
 ## Phase 2: Translation
 
@@ -130,7 +147,17 @@ for everything else. Review (Phase 3) is never delegated.
 python3 .claude/skills/rpg-translation/scripts/check_structure.py <source> <workspace>/first-pass.md
 ```
 
-Fix every `[FAIL]` and re-run until it passes. Only then proceed to review.
+Fix every `[FAIL]` and re-run until it passes.
+
+### Glossary check (mandatory)
+
+```
+python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>/GLOSSARY.md <source> <workspace>/first-pass.md --allow-missing
+```
+
+`--allow-missing` downgrades `[MISSING: term]` placeholders to warnings — they are
+legitimate until revision. Fix every other `[FAIL]` (leaked source terms, banned forms)
+and re-run until it passes. Only then proceed to review.
 
 ## Phase 3: Review (in-session, semantic)
 
@@ -142,9 +169,11 @@ can catch. Work in this priority order:
    names, or facts that differ.
 2. **OMISSION (critical):** go paragraph by paragraph through the *source*; verify every
    paragraph has a corresponding translated paragraph.
-3. **GLOSSARY COMPLIANCE (major):** for every glossary term appearing in this file, verify
-   the approved target term is used exactly, including capitalisation. Flag any
-   `[MISSING: term]` placeholders.
+3. **GLOSSARY COMPLIANCE (major):** the mechanical part is already gated by
+   `check_glossary.py` — spend judgement only on what the script cannot see: correct
+   inflection of approved terms in context, an approved term used for the wrong concept,
+   and glossary-worthy terms the scan missed. Review the checker's `[WARN]` lines and fix
+   or consciously dismiss each one.
 4. **REGISTER (major):** verify every register rule in `translation-rules.md` — form of
    address, banned forms and regionalisms, calques from the source language, natural
    target-language syntax and punctuation norms.
@@ -174,8 +203,11 @@ Save findings to the workspace `review-feedback.md`:
 ````
 
 **Late discoveries:** if the translation contains `[MISSING: term]` placeholders, draft
-proposals for them now (same protocol as Phase 1) and present them to the user for a
-mini-approval before revising. Add approved entries to GLOSSARY.md.
+proposals for them now (same protocol as Phase 1). Interactive session: present them to
+the user for a mini-approval before revising, then add approved entries to GLOSSARY.md.
+Unattended run: no mini-approval — save the proposals to the workspace `proposals.md`
+(they queue for the next harvest), leave the placeholders in place, and expect blocked
+delivery in Phase 5.
 
 ## Phase 4: Revision + Re-verify
 
@@ -185,9 +217,22 @@ mini-approval before revising. Add approved entries to GLOSSARY.md.
    headings, list items, or table rows. Glossary corrections are applied in place.
 3. Save to the workspace `revised.md`.
 4. **Re-run the structure check** against `revised.md`. Fix and re-run until it passes.
-5. Re-read each location named in a critical issue and confirm the fix actually landed.
+5. **Re-run the glossary check**, now without `--allow-missing`:
+
+   ```
+   python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>/GLOSSARY.md <source> <workspace>/revised.md
+   ```
+
+   Fix every `[FAIL]` and re-run until it passes — with one exception: `[MISSING:]`
+   failures in an unattended run cannot be fixed without approval and route the file to
+   blocked delivery (Phase 5). Read the `[WARN]` lines and fix what judgement agrees with.
+6. Re-read each location named in a critical issue and confirm the fix actually landed.
 
 ## Phase 5: Delivery
+
+Delivery requires both checkers passing on `revised.md`. If the glossary check fails
+only on `[MISSING:]` placeholders in an unattended run, execute **Blocked delivery**
+(below) instead of steps 1–6.
 
 1. Write `revised.md` to `projects/<slug>/output/<source-filename>` (create `output/` if
    needed). Do NOT display the translated content in the conversation — the user reviews
@@ -213,6 +258,19 @@ mini-approval before revising. Add approved entries to GLOSSARY.md.
    - Do NOT push unless the user asks.
    - The project repo's remote is separate from the tools repo — never commit project files
      in the tools repo.
+
+### Blocked delivery (unattended run, unapproved terms remain)
+
+Do NOT write anything to `output/`. Instead:
+
+1. Keep the workspace intact — `revised.md` (placeholders included) is the resume point.
+2. Update `PROGRESS.md`: mark the file `blocked — awaiting N glossary terms (next harvest)`.
+3. Append a `HISTORY.md` entry naming the queued terms.
+4. Commit `PROGRESS.md` and `HISTORY.md` in the project repo (message e.g.
+   `Block combat.md on 3 unapproved terms`), following the same commit rules as step 6.
+5. Report: the file is blocked, which terms are queued, and that after the next harvest
+   re-invoking the skill on the same file resumes from the workspace — replace the
+   placeholders in `revised.md`, re-run both checkers, deliver normally.
 
 ---
 

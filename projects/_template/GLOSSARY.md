@@ -25,3 +25,12 @@ defines a gender-alternation scheme; otherwise delete it. -->
 ## Equipment
 ## Magic
 -->
+
+<!-- Optional: hard-banned forms (regionalisms, calques). check_glossary.py fails any
+translation containing them. Uncomment to use:
+## Banned terms
+
+| Banned form | Reason |
+|---|---|
+| | |
+-->

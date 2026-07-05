@@ -28,6 +28,31 @@ Fields:
 
 ---
 
+## Banned Terms Section (optional)
+
+A project may add a `## Banned terms` section to GLOSSARY.md listing forms that must
+never appear in the translation regardless of context — regionalisms, calques, register
+violations. `check_glossary.py` treats any hit as a hard failure (rejected alternatives,
+by contrast, only produce warnings). Matching is whole-word and case-insensitive; list
+each inflected form you want banned as its own row.
+
+```markdown
+## Banned terms
+
+| Banned form | Reason |
+|---|---|
+| chequear | Latin American regionalism — use *comprobar* |
+```
+
+After ANY glossary addition or ban, the retroactive consistency scan re-checks every
+already-translated file:
+
+```
+python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>/GLOSSARY.md --scan projects/<slug>/source projects/<slug>/output
+```
+
+---
+
 ## File Register Format
 
 The File register tracks the active grammatical gender assignment per `.md` file, following the alternation scheme in `translation-rules.md`. Only needed if the project defines a gendered-language scheme — skip it otherwise.
