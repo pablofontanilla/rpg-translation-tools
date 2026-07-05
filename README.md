@@ -18,10 +18,12 @@ The `rpg-translation` skill (in `.claude/skills/`) runs a multi-phase pipeline o
 |-------|--------------|
 | 0. Setup | Claude reads the source, your `translation-rules.md` and `GLOSSARY.md` |
 | 1. **Your approval** | Game terms missing from the glossary are *proposed* (candidates + a recommendation) and presented to you — approve, reject, or override each. Translation doesn't start until you decide. |
-| 2. Translation | The file is translated against the now-complete glossary (long files are split at section boundaries), then verified by `check_structure.py` — headings, tables, dice notation, URLs and a dozen other invariants must match the source exactly |
+| 2. Translation | The file is translated against the now-complete glossary (long files are split at section boundaries), then verified by `check_structure.py` (headings, tables, dice notation, URLs and a dozen other invariants must match the source exactly) and `check_glossary.py` (approved terms used, banned forms absent) |
 | 3. Review | A semantic review pass checks for fabrication, omissions, glossary deviations, and register problems |
 | 4. Revision | Review fixes are applied; the structure check runs again |
 | 5. Delivery | The final file is written to `projects/<slug>/output/`; glossary, progress and history files are updated and committed in the project repo |
+
+For batch work, run a **harvest** first: `/rpg-translation harvest projects/<slug>` scans every pending file and consolidates all terminology proposals into one approval session, filling the glossary up front. After that, per-file translations run without stopping — append `unattended` for headless/cron runs; a file that still hits an unapproved term is blocked (nothing ships to `output/`) and queued for the next harvest.
 
 Each translation project lives in `projects/<slug>/` **as its own git repository** — `projects/*` is gitignored here (only the template is tracked), so several projects can sit side by side, each committing its glossary, progress, and translated output to its own remote while sharing one copy of the tools.
 
@@ -84,6 +86,7 @@ You need [Claude Code](https://code.claude.com/docs/en/overview) installed. No p
 ```
 .claude/skills/rpg-translation/   The translation pipeline skill (+ reference docs)
   scripts/check_structure.py      Deterministic source-vs-translation structure checker
+  scripts/check_glossary.py       Deterministic glossary-compliance checker (second ship-gate)
 projects/
   _template/                      Starting point for a new translation project (tracked here)
   <slug>/                         Your project clones — each its own git repo, gitignored here
