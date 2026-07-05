@@ -4,7 +4,9 @@
 
 ## Files to translate
 
-<!-- One row per source file, in the order you plan to translate them. -->
+<!-- One row per source file, in the order you plan to translate them.
+Status values the tooling understands: pending · in progress ·
+blocked — awaiting N glossary terms (next harvest) · complete -->
 
 | File | Status |
 |------|--------|

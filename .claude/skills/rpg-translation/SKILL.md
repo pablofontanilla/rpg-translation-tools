@@ -1,6 +1,6 @@
 ---
 name: rpg-translation
-description: "Glossary-driven pipeline for translating RPG tabletop SRD Markdown files. Terminology is proposed and user-approved BEFORE translating; structure is verified deterministically by script; semantic review and revision happen in-session — all with Jekyll/Markdown structure preserved exactly. Use when translating any RPG rulebook or SRD .md file with a project GLOSSARY.md. Triggers on: 'translate [filename]', 'translate this file', 'run rpg-translation', or any request to translate a game rules Markdown file using the project glossary pipeline."
+description: "Glossary-driven pipeline for translating RPG tabletop SRD Markdown files. Terminology is proposed and user-approved BEFORE translating; structure is verified deterministically by script; semantic review and revision happen in-session — all with Jekyll/Markdown structure preserved exactly. Use when translating any RPG rulebook or SRD .md file with a project GLOSSARY.md. Triggers on: 'translate [filename]', 'translate this file', 'run rpg-translation', 'harvest terminology', 'run a glossary harvest', or any request to translate a game rules Markdown file using the project glossary pipeline."
 ---
 
 # RPG Translation — Glossary-First Pipeline
@@ -57,6 +57,49 @@ Paths the Lead derives from it:
   lives inside the project so intermediate work survives the session and is namespaced per
   file; it is gitignored in the project repo. Never use a global temp directory and never
   delete an existing workspace wholesale — overwrite individual files as you produce them.
+
+## Harvest Mode (terminology for many files in one session)
+
+Harvest mode splits terminology from translation: ALL pending files are scanned and every
+missing term is approved in a single interactive session, so subsequent per-file runs —
+interactive or unattended — find a complete glossary and never stop. Invocation:
+
+```
+/rpg-translation harvest projects/<slug>
+```
+
+Scope defaults to every file in `PROGRESS.md` not marked complete (including `blocked`
+files — a harvest is how they get unblocked). The user may instead name explicit files:
+`/rpg-translation harvest projects/<slug> intro.md combat.md`.
+
+1. **Setup:** run Phase 0 steps 1, 3 and 4 (there is no single source file — instead
+   verify every in-scope source resolves; a missing file stops the run exactly as in
+   Phase 0 step 1). Build the pending list from `PROGRESS.md`. Also collect any queued
+   proposals left in `.translation-work/*/proposals.md` by earlier blocked runs.
+2. **Scan every pending file** with the Phase 1 detection criteria from
+   `translation-rules.md`. Deduplicate across files; for each missing term record every
+   file it appears in and one representative context quote.
+   *Optional parallel acceleration:* subagents may each scan a disjoint subset of files
+   (same mechanism as Phase 2 chunking); each returns candidate terms with quotes and
+   file lists, and the Lead deduplicates, cross-references GLOSSARY.md, and drafts every
+   proposal itself.
+3. **Draft one consolidated proposals document** at
+   `projects/<slug>/.translation-work/_harvest/proposals.md`, using the proposal protocol
+   from `references/glossary-integration.md` plus a `**Files:**` line per term. Group
+   related terms by category.
+4. **Present and STOP** — this is the single approval session for the whole batch.
+   Present in batches of ~20 proposals so each can actually be read; wait for decisions
+   on each batch before presenting the next.
+5. **Record:** add approved entries to `GLOSSARY.md`; if the project uses a
+   gender-alternation scheme, assign File-register genders for every pending file now;
+   append a `HISTORY.md` entry (`Harvest: N terms approved across M files`); update any
+   `blocked` rows in `PROGRESS.md` back to pending; commit in the project repo
+   (`Harvest N glossary terms`). Then run the retroactive consistency scan
+   (`check_glossary.py --scan`, see `references/glossary-integration.md`) over any
+   already-delivered files and report drift it finds.
+6. After a harvest, per-file translation runs are expected to be stop-free end to end;
+   genuinely new late discoveries still use `[MISSING: term]` and queue for the next
+   harvest.
 
 ---
 

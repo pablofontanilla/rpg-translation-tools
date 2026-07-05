@@ -108,6 +108,11 @@ Rules for proposals:
 - After approval, add it to GLOSSARY.md in the standard entry format above.
 - Flag if the term appears in other files not yet translated — consistent use across the whole SRD is required.
 
+Harvest-mode proposals (skill's Harvest Mode) use this same format with one addition —
+a `**Files:**` line after **Context** listing every pending file the term appears in,
+e.g. `**Files:** combat.md, equipment.md, magic.md`. One representative context quote
+is enough; do not quote every file.
+
 ---
 
 ## Glossary Query Process (during translation)
