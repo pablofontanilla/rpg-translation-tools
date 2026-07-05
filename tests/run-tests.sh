@@ -90,6 +90,37 @@ else
   note "ok: glossary checker usage error exits non-zero"
 fi
 
+GWARN=tests/fixture/translated-glossary-warnings.md
+
+# 8. Warnings-only file: passes by default, each warning named, fails with --strict.
+if python3 "$GCHECK" "$GLOS" "$SRC" "$GWARN" > /tmp/gcheck-warn.out 2>&1; then
+  note "ok: warnings-only translation passes without --strict"
+else
+  fail "warnings-only translation was rejected without --strict:"
+  cat /tmp/gcheck-warn.out
+fi
+for expected in "Blindaje" "acción" "Espada"; do
+  if grep -q "$expected" /tmp/gcheck-warn.out; then
+    note "ok: warning named: $expected"
+  else
+    fail "warning not named: $expected"
+    cat /tmp/gcheck-warn.out
+  fi
+done
+if python3 "$GCHECK" "$GLOS" "$SRC" "$GWARN" --strict > /dev/null 2>&1; then
+  fail "--strict did not promote warnings to failures"
+else
+  note "ok: --strict promotes warnings to failures"
+fi
+
+# 9. Good translation is warning-free even under --strict.
+if python3 "$GCHECK" "$GLOS" "$SRC" "$GOOD" --strict > /tmp/gcheck-good-strict.out 2>&1; then
+  note "ok: good translation passes glossary check with --strict"
+else
+  fail "good translation has unexpected warnings:"
+  cat /tmp/gcheck-good-strict.out
+fi
+
 if [ "$fails" -eq 0 ]; then
   note "ALL TESTS PASSED"
 else

@@ -9,6 +9,14 @@ A miniature EN→ES translation project used two ways:
    - `translated-broken.md` — plants four violations (dropped table row, translated code
      span, changed dice value, modified URL); the checker must fail and name each one.
 
+   The same suite also runs `.claude/skills/rpg-translation/scripts/check_glossary.py` against
+   the glossary fixtures:
+   - `translated-glossary-broken.md` — plants three hard glossary failures (leaked "Armor",
+     banned "chequear", a `[MISSING:]` placeholder); the checker must fail and name each one.
+   - `translated-glossary-warnings.md` — plants three warnings (rejected "Blindaje", lowercase
+     "acción", missing "Espada") and must stay failure-free without `--strict`; with `--strict`
+     warnings are promoted to failures.
+
 2. **Skill smoke test.** To validate the `rpg-translation` skill works in your setup
    without cloning a real project, run it against the fixture:
 
