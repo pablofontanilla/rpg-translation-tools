@@ -184,7 +184,7 @@ def check_file(entries, banned, source_path, translation_path, allow_missing):
     for term in banned:
         hits = word_pattern(term, ignore_case=True).findall(dst)
         if hits:
-            failures.append((f'Banned term "{term}" in translation',
+            failures.append((f"Banned term “{term}” in translation",
                              f"{len(hits)} occurrence(s)"))
 
     for e in entries:
@@ -192,24 +192,24 @@ def check_file(entries, banned, source_path, translation_path, allow_missing):
         if s_plain != t_plain and s_plain not in t_plain:
             hits = word_pattern(e.source, ignore_case=True).findall(dst)
             if hits:
-                failures.append((f'Source term "{e.source}" leaked untranslated',
-                                 f'{len(hits)} occurrence(s); approved translation is "{e.target}"'))
+                failures.append((f"Source term “{e.source}” leaked untranslated",
+                                 f"{len(hits)} occurrence(s); approved translation is “{e.target}”"))
         if (word_pattern(e.source, ignore_case=True).search(src)
                 and not target_present(e.target, dst)):
-            warnings.append((f'Approved term "{e.target}" not found',
-                             f'source uses "{e.source}" but the translation never uses it'))
+            warnings.append((f"Approved term “{e.target}” not found",
+                             f"source uses “{e.source}” but the translation never uses it"))
         variants = {}
         for m in word_pattern(e.target, ignore_case=True).finditer(dst):
             if m.group(0) != e.target:
                 variants[m.group(0)] = variants.get(m.group(0), 0) + 1
         for variant, n in sorted(variants.items()):
-            warnings.append((f'Capitalisation of "{e.target}"',
-                             f'appears as "{variant}" {n} time(s)'))
+            warnings.append((f"Capitalisation of “{e.target}”",
+                             f"appears as “{variant}” {n} time(s)"))
         for alt in e.rejected:
             hits = word_pattern(alt).findall(dst)  # case-sensitive, as written
             if hits:
-                warnings.append((f'Rejected alternative "{alt}" in translation',
-                                 f'{len(hits)} occurrence(s); approved is "{e.target}"'))
+                warnings.append((f"Rejected alternative “{alt}” in translation",
+                                 f"{len(hits)} occurrence(s); approved is “{e.target}”"))
     return failures, warnings
 
 
