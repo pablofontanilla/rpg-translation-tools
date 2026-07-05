@@ -138,6 +138,25 @@ else
 fi
 rm -rf "$SCAN_OUT"
 
+# 11. A correctly-capitalised multi-word target wrapped across a line break must not
+# be reported as a capitalisation variant (whitespace-normalised comparison).
+WRAP=/tmp/gcheck-wrap.md
+cp "$GOOD" "$WRAP"
+printf '\nSuperar una Tirada de\nSalvación evita el efecto.\n' >> "$WRAP"
+if python3 "$GCHECK" "$GLOS" "$SRC" "$WRAP" --strict > /tmp/gcheck-wrap.out 2>&1; then
+  note "ok: line-wrapped multi-word target passes --strict"
+else
+  fail "line-wrapped multi-word target was rejected under --strict:"
+  cat /tmp/gcheck-wrap.out
+fi
+if grep -q "Tirada" /tmp/gcheck-wrap.out; then
+  fail "line-wrapped multi-word target spuriously named as a variant:"
+  cat /tmp/gcheck-wrap.out
+else
+  note "ok: line-wrapped multi-word target not named as a capitalisation variant"
+fi
+rm -f "$WRAP"
+
 if [ "$fails" -eq 0 ]; then
   note "ALL TESTS PASSED"
 else

@@ -200,8 +200,9 @@ def check_file(entries, banned, source_path, translation_path, allow_missing):
                              f"source uses “{e.source}” but the translation never uses it"))
         variants = {}
         for m in word_pattern(e.target, ignore_case=True).finditer(dst):
-            if m.group(0) != e.target:
-                variants[m.group(0)] = variants.get(m.group(0), 0) + 1
+            normalized = " ".join(m.group(0).split())
+            if normalized != e.target:
+                variants[normalized] = variants.get(normalized, 0) + 1
         for variant, n in sorted(variants.items()):
             warnings.append((f"Capitalisation of “{e.target}”",
                              f"appears as “{variant}” {n} time(s)"))

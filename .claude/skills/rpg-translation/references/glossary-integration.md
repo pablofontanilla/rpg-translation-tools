@@ -22,7 +22,9 @@ Column headers name the actual language pair (examples below are from the EN→E
 Fields:
 - **Source Term** — the source term exactly as it appears (capitalised if a proper-noun game term)
 - **Target Term** — the approved translation; capitalised to match source convention if applicable
-- **Rejected Alternatives** — 1-3 alternatives considered, each with a one-line rationale
+- **Rejected Alternatives** — 1-3 alternatives considered, each with a one-line rationale;
+  separate multiple alternatives with semicolons (`;`) — `check_glossary.py` splits this
+  cell on `;`, so comma-separated alternatives would silently parse as one entry
 - **Gender/Number** — grammatical gender and default number (for agreement)
 - **Usage Notes** — capitalisation convention, plural form if irregular, special contexts, dice notation passthrough, etc.
 

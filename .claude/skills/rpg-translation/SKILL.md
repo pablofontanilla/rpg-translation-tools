@@ -255,7 +255,8 @@ delivery in Phase 5.
 ## Phase 4: Revision + Re-verify
 
 1. Apply ALL critical and major fixes from `review-feedback.md`; apply minor fixes at your
-   judgement. Replace every `[MISSING: term]` placeholder with its newly approved entry.
+   judgement. Replace every `[MISSING: term]` placeholder with its newly approved entry
+   (interactive runs; in unattended runs placeholders remain — see step 5).
 2. **Change text only — never restructure.** No adding, removing, or reordering paragraphs,
    headings, list items, or table rows. Glossary corrections are applied in place.
 3. Save to the workspace `revised.md`.
