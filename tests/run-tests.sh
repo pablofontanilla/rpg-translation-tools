@@ -121,6 +121,23 @@ else
   cat /tmp/gcheck-good-strict.out
 fi
 
+# 10. --scan mode pairs output files with sources and aggregates results.
+SCAN_OUT=$(mktemp -d)
+cp "$GOOD" "$SCAN_OUT/sample-chapter.md"
+if python3 "$GCHECK" "$GLOS" --scan tests/fixture/source "$SCAN_OUT" > /tmp/gcheck-scan.out 2>&1; then
+  note "ok: --scan accepts a clean output directory"
+else
+  fail "--scan rejected a clean output directory:"
+  cat /tmp/gcheck-scan.out
+fi
+cp "$GBROKEN" "$SCAN_OUT/sample-chapter.md"
+if python3 "$GCHECK" "$GLOS" --scan tests/fixture/source "$SCAN_OUT" > /tmp/gcheck-scan.out 2>&1; then
+  fail "--scan accepted a directory containing violations"
+else
+  note "ok: --scan rejects a directory containing violations"
+fi
+rm -rf "$SCAN_OUT"
+
 if [ "$fails" -eq 0 ]; then
   note "ALL TESTS PASSED"
 else
