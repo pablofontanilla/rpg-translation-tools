@@ -8,7 +8,9 @@ FAILURES (block delivery, exit 1):
     warnings by --allow-missing, for pre-revision drafts)
   - Source-term leakage: an approved source term appearing untranslated in
     the translation prose (skipped when the approved translation keeps the
-    source term)
+    source term, or when the entry's Usage Notes contain the no-leak-check
+    marker — for cross-language homographs). Leak reports include context
+    excerpts for adjudication.
   - Banned terms (rows of the table under a "Banned" section in GLOSSARY.md)
     appearing in the translation
 
@@ -51,10 +53,11 @@ TABLE_DELIM_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$"
 
 
 class Entry:
-    def __init__(self, source, target, rejected):
+    def __init__(self, source, target, rejected, leak_check=True):
         self.source = source
         self.target = target
         self.rejected = rejected
+        self.leak_check = leak_check
 
 
 def table_cells(line):
@@ -106,7 +109,9 @@ def parse_glossary(path):
                             alt = part.split("(")[0].strip()
                             if alt and alt != "—":
                                 rejected.append(alt)
-                    entries.append(Entry(cells[0], cells[1], rejected))
+                    notes = cells[4] if len(cells) >= 5 else ""
+                    entries.append(Entry(cells[0], cells[1], rejected,
+                                         leak_check="no-leak-check" not in notes))
                 j += 1
             i = j
             continue
@@ -155,6 +160,15 @@ def word_pattern(term, ignore_case=False):
                       re.IGNORECASE if ignore_case else 0)
 
 
+def excerpts(matches, text, limit=2, span=30):
+    """Whitespace-collapsed context excerpts around the first `limit` matches."""
+    out = []
+    for m in matches[:limit]:
+        lo, hi = max(0, m.start() - span), min(len(text), m.end() + span)
+        out.append("…" + " ".join(text[lo:hi].split()) + "…")
+    return out
+
+
 def target_present(target, text):
     """True if the approved target term occurs, tolerating inflection of the
     last word (accent-insensitive stem of all but its final 3 characters)."""
@@ -189,11 +203,11 @@ def check_file(entries, banned, source_path, translation_path, allow_missing):
 
     for e in entries:
         s_plain, t_plain = deaccent(e.source.lower()), deaccent(e.target.lower())
-        if s_plain != t_plain and s_plain not in t_plain:
-            hits = word_pattern(e.source, ignore_case=True).findall(dst)
+        if e.leak_check and s_plain != t_plain and s_plain not in t_plain:
+            hits = list(word_pattern(e.source, ignore_case=True).finditer(dst))
             if hits:
                 failures.append((f"Source term “{e.source}” leaked untranslated",
-                                 f"{len(hits)} occurrence(s); approved translation is “{e.target}”"))
+                                 f"{len(hits)} occurrence(s); approved translation is “{e.target}”; " + " · ".join(excerpts(hits, dst))))
         if (word_pattern(e.source, ignore_case=True).search(src)
                 and not target_present(e.target, dst)):
             warnings.append((f"Approved term “{e.target}” not found",
@@ -276,6 +290,10 @@ def main(argv):
             print(f"[FAIL] {label}" + (f": {detail}" if detail else ""))
         for label, detail in warnings:
             print(f"[WARN] {label}" + (f": {detail}" if detail else ""))
+        if any(label.startswith("Source term") for label, _ in failures):
+            print("note: a hit on an ordinary target-language word (a homograph) can be "
+                  "exempted per entry — add no-leak-check to its Usage Notes "
+                  "(see references/glossary-integration.md)")
         total_fail += len(failures)
         total_warn += len(warnings)
 

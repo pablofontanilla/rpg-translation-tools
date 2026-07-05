@@ -13,6 +13,7 @@ Single source of truth for the fixture's terminology. Seeded with a few approved
 | Sword | Espada | — | fem. sing. | Capitalised in weapon tables |
 | Warden | Guardiana | Guardián (rejected: fixed feminine per rules) | fem. sing. | Always *la Guardiana*, regardless of context |
 | Saving Throw | Tirada de Salvación | — | fem. sing. | Capitalised: *la Tirada de Salvación* |
+| Dice | Dados | — | masc. pl. | no-leak-check — *dice* is everyday Spanish ("says") |
 
 ## Banned terms
 

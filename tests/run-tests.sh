@@ -157,6 +157,45 @@ else
 fi
 rm -f "$WRAP"
 
+# 12. Leak failures carry context excerpts and the homograph exemption hint.
+python3 "$GCHECK" "$GLOS" "$SRC" "$GBROKEN" > /tmp/gcheck-ctx.out 2>&1
+if grep -q "resta el Armor del objetivo" /tmp/gcheck-ctx.out; then
+  note "ok: leak failure includes a context excerpt"
+else
+  fail "leak failure lacks a context excerpt:"
+  cat /tmp/gcheck-ctx.out
+fi
+if grep -q "no-leak-check" /tmp/gcheck-ctx.out; then
+  note "ok: leak failure prints the homograph exemption hint"
+else
+  fail "homograph exemption hint missing:"
+  cat /tmp/gcheck-ctx.out
+fi
+
+# 13. no-leak-check exempts a homograph entry; removing the marker restores the failure.
+HOMO=/tmp/gcheck-homograph.md
+cp "$GOOD" "$HOMO"
+printf '\nEl texto dice que los Dados deciden el resultado.\n' >> "$HOMO"
+if python3 "$GCHECK" "$GLOS" "$SRC" "$HOMO" --strict > /tmp/gcheck-homo.out 2>&1; then
+  note "ok: marked homograph entry passes despite Spanish 'dice'"
+else
+  fail "no-leak-check marker did not exempt the homograph:"
+  cat /tmp/gcheck-homo.out
+fi
+sed 's/no-leak-check//' "$GLOS" > /tmp/gcheck-glos-nomarker.md
+if python3 "$GCHECK" /tmp/gcheck-glos-nomarker.md "$SRC" "$HOMO" > /tmp/gcheck-homo-leak.out 2>&1; then
+  fail "unmarked homograph entry was not flagged as a leak"
+else
+  note "ok: without the marker the same hit fails as a leak"
+fi
+if grep -q "Dice" /tmp/gcheck-homo-leak.out; then
+  note "ok: leak report names the homograph term"
+else
+  fail "leak report does not name Dice:"
+  cat /tmp/gcheck-homo-leak.out
+fi
+rm -f "$HOMO"
+
 if [ "$fails" -eq 0 ]; then
   note "ALL TESTS PASSED"
 else
