@@ -26,7 +26,7 @@ Fields:
   separate multiple alternatives with semicolons (`;`) — `check_glossary.py` splits this
   cell on `;`, so comma-separated alternatives would silently parse as one entry
 - **Gender/Number** — grammatical gender and default number (for agreement)
-- **Usage Notes** — capitalisation convention, plural form if irregular, special contexts, dice notation passthrough, etc.
+- **Usage Notes** — capitalisation convention, plural form if irregular, special contexts, dice notation passthrough, etc. May also carry the `no-leak-check` marker (see "Homographs and the Leak Check" below).
 
 ---
 
@@ -52,6 +52,33 @@ already-translated file:
 ```
 python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>/GLOSSARY.md --scan projects/<slug>/source projects/<slug>/output
 ```
+
+---
+
+## Homographs and the Leak Check
+
+`check_glossary.py` hard-fails any occurrence of an approved *source* term in the
+translation prose (a "leak" — the term was left untranslated). When a source term is
+also an ordinary word of the target language (a cross-language homograph — EN "Dice"
+vs ES *dice*, "says"; EN "Once" vs ES *once*, "eleven"), every legitimate use of the
+target-language word would fail. For such an entry, add the marker `no-leak-check`
+anywhere in its Usage Notes cell:
+
+```markdown
+| Dice | Dados | — | masc. pl. | no-leak-check — *dice* is everyday Spanish ("says") |
+```
+
+The marker disables only the leak check for that entry; every other check (target
+presence, capitalisation, rejected alternatives) still applies. An exemption is a
+glossary decision like any other: it goes through the proposal → approval protocol and
+is never added silently. When the checker reports a leak, read the context excerpts in
+the `[FAIL]` line to adjudicate: genuine leak → fix the translation; homograph →
+propose the exemption.
+
+After a new term is added, the retroactive scan (command above) may report leak
+failures in already-delivered files. Adjudicate their contexts the same way before
+treating them as regressions — when hits are many, a cheap subagent can batch-triage
+the excerpts and return one consolidated verdict per term for the user to approve.
 
 ---
 

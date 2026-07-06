@@ -90,8 +90,9 @@ files — a harvest is how they get unblocked). The user may instead name explic
 4. **Present and STOP** — this is the single approval session for the whole batch.
    Present in batches of ~20 proposals so each can actually be read; wait for decisions
    on each batch before presenting the next.
-5. **Record:** add approved entries to `GLOSSARY.md`; if the project uses a
-   gender-alternation scheme, assign File-register genders for every pending file now;
+5. **Record:** add approved entries (and any approved `no-leak-check` exemptions) to
+   `GLOSSARY.md`; if the project uses a gender-alternation scheme, assign File-register
+   genders for every pending file now;
    append a `HISTORY.md` entry (`Harvest: N terms approved across M files`); update any
    `blocked` rows in `PROGRESS.md` back to pending; commit in the project repo
    (`Harvest N glossary terms`). Then run the retroactive consistency scan
@@ -202,6 +203,17 @@ python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>
 legitimate until revision. Fix every other `[FAIL]` (leaked source terms, banned forms)
 and re-run until it passes. Only then proceed to review.
 
+**Adjudicating leak hits:** a leaked-source-term `[FAIL]` includes context excerpts.
+Read each one: if the hit really is the source term left untranslated, fix the
+translation. If it is an ordinary target-language word that merely spells like the
+source term (a cross-language homograph — e.g. EN "Dice" vs ES *dice*, "says"), the
+translation is correct and the entry needs a `no-leak-check` exemption (see
+`references/glossary-integration.md`). An exemption is a glossary change: in an
+interactive session, present it as a mini-approval (same protocol as late discoveries)
+and add the marker to the entry's Usage Notes on approval; in an unattended run, save
+an exemption proposal to the workspace `proposals.md` (it queues for the next harvest)
+and expect blocked delivery (Phase 5). Never add the marker without approval.
+
 ## Phase 3: Review (in-session, semantic)
 
 Structure is already verified by script — spend the review entirely on what only judgement
@@ -267,16 +279,17 @@ delivery in Phase 5.
    python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>/GLOSSARY.md <source> <workspace>/revised.md
    ```
 
-   Fix every `[FAIL]` and re-run until it passes — with one exception: `[MISSING:]`
-   failures in an unattended run cannot be fixed without approval and route the file to
-   blocked delivery (Phase 5). Read the `[WARN]` lines and fix what judgement agrees with.
+   Fix every `[FAIL]` and re-run until it passes — with one exception: in an unattended
+   run, `[MISSING:]` failures and leak hits adjudicated as homographs (Phase 2 protocol)
+   cannot be fixed without approval and route the file to blocked delivery (Phase 5).
+   Read the `[WARN]` lines and fix what judgement agrees with.
 6. Re-read each location named in a critical issue and confirm the fix actually landed.
 
 ## Phase 5: Delivery
 
-Delivery requires both checkers passing on `revised.md`. If the glossary check fails
-only on `[MISSING:]` placeholders in an unattended run, execute **Blocked delivery**
-(below) instead of steps 1–6.
+Delivery requires both checkers passing on `revised.md`. If, in an unattended run, the
+glossary check fails only on `[MISSING:]` placeholders and/or leak hits adjudicated as
+homographs (Phase 2 protocol), execute **Blocked delivery** (below) instead of steps 1–6.
 
 1. Write `revised.md` to `projects/<slug>/output/<source-filename>` (create `output/` if
    needed). Do NOT display the translated content in the conversation — the user reviews
@@ -308,8 +321,9 @@ only on `[MISSING:]` placeholders in an unattended run, execute **Blocked delive
 Do NOT write anything to `output/`. Instead:
 
 1. Keep the workspace intact — `revised.md` (placeholders included) is the resume point.
-2. Update `PROGRESS.md`: mark the file `blocked — awaiting N glossary terms (next harvest)`.
-3. Append a `HISTORY.md` entry naming the queued terms.
+2. Update `PROGRESS.md`: mark the file `blocked — awaiting N glossary terms (next harvest)`
+   (proposed `no-leak-check` exemptions count toward N — they are glossary decisions too).
+3. Append a `HISTORY.md` entry naming the queued terms and exemptions.
 4. Commit `PROGRESS.md` and `HISTORY.md` in the project repo (message e.g.
    `Block combat.md on 3 unapproved terms`), following the same commit rules as step 6.
 5. Report: the file is blocked, which terms are queued, and that after the next harvest
