@@ -201,7 +201,9 @@ python3 .claude/skills/rpg-translation/scripts/check_glossary.py projects/<slug>
 
 `--allow-missing` downgrades `[MISSING: term]` placeholders to warnings — they are
 legitimate until revision. Fix every other `[FAIL]` (leaked source terms, banned forms)
-and re-run until it passes. Only then proceed to review.
+and re-run until it passes — with one exception: in an unattended run, a leak `[FAIL]`
+adjudicated as a homograph (below) may stand; carry it forward and expect blocked
+delivery (Phase 5). Only then proceed to review.
 
 **Adjudicating leak hits:** a leaked-source-term `[FAIL]` includes context excerpts.
 Read each one: if the hit really is the source term left untranslated, fix the
@@ -327,8 +329,9 @@ Do NOT write anything to `output/`. Instead:
 4. Commit `PROGRESS.md` and `HISTORY.md` in the project repo (message e.g.
    `Block combat.md on 3 unapproved terms`), following the same commit rules as step 6.
 5. Report: the file is blocked, which terms are queued, and that after the next harvest
-   re-invoking the skill on the same file resumes from the workspace — replace the
-   placeholders in `revised.md`, re-run both checkers, deliver normally.
+   re-invoking the skill on the same file resumes from the workspace — replace any
+   placeholders in `revised.md` (a file blocked only on an exemption has none), re-run
+   both checkers, deliver normally.
 
 ---
 

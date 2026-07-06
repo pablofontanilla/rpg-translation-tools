@@ -194,6 +194,22 @@ else
   fail "leak report does not name Dice:"
   cat /tmp/gcheck-homo-leak.out
 fi
+
+# 13b. The marker disables only the leak check for its entry — other checks (here,
+# capitalisation) still fire on the same marked entry.
+printf 'Al final los dados deciden.\n' >> "$HOMO"
+if python3 "$GCHECK" "$GLOS" "$SRC" "$HOMO" > /tmp/gcheck-homo-scope.out 2>&1; then
+  note "ok: marked entry still passes (no leak failure) after an unrelated lowercase hit"
+else
+  fail "marked entry unexpectedly failed after an unrelated lowercase hit:"
+  cat /tmp/gcheck-homo-scope.out
+fi
+if grep -q "dados" /tmp/gcheck-homo-scope.out; then
+  note "ok: capitalisation check still fires for the marked entry (dados variant flagged)"
+else
+  fail "marker incorrectly suppressed the capitalisation check for the same entry:"
+  cat /tmp/gcheck-homo-scope.out
+fi
 rm -f "$HOMO"
 
 if [ "$fails" -eq 0 ]; then
