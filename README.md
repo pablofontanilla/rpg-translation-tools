@@ -23,7 +23,7 @@ The `rpg-translation` skill (in `.claude/skills/`) runs a multi-phase pipeline o
 | 4. Revision | Review fixes are applied; the structure check runs again |
 | 5. Delivery | The final file is written to `projects/<slug>/output/`; glossary, progress and history files are updated and committed in the project repo |
 
-For batch work, run a **harvest** first: `/rpg-translation harvest projects/<slug>` scans every pending file and consolidates all terminology proposals into one approval session, filling the glossary up front. After that, per-file translations run without stopping — append `unattended` for headless/cron runs; a file that still hits an unapproved term is blocked (nothing ships to `output/`) and queued for the next harvest.
+For batch work, run a **harvest** first: `/rpg-translation harvest projects/<slug>` scans every pending file and consolidates all terminology proposals into one approval session, filling the glossary up front. After that, per-file translations run without stopping — append `unattended` for headless/cron runs; a file that still hits an unapproved term is blocked (nothing ships to `output/`) and queued for the next harvest. To batch-drive the queue itself, `/rpg-translation next projects/<slug>` translates the next pending file from `PROGRESS.md` unattended (resuming an interrupted file first) — one file per invocation, so it's the unit a `claude -p "/rpg-translation next projects/<slug>"` cron job, a `/loop`, or a `/schedule` run calls until nothing is pending.
 
 Each translation project lives in `projects/<slug>/` **as its own git repository** — `projects/*` is gitignored here (only the template is tracked), so several projects can sit side by side, each committing its glossary, progress, and translated output to its own remote while sharing one copy of the tools.
 
@@ -87,6 +87,7 @@ You need [Claude Code](https://code.claude.com/docs/en/overview) installed. No p
 .claude/skills/rpg-translation/   The translation pipeline skill (+ reference docs)
   scripts/check_structure.py      Deterministic source-vs-translation structure checker
   scripts/check_glossary.py       Deterministic glossary-compliance checker (second ship-gate)
+  scripts/next_file.py            Batch driver: picks the next pending file from PROGRESS.md
 projects/
   _template/                      Starting point for a new translation project (tracked here)
   <slug>/                         Your project clones — each its own git repo, gitignored here

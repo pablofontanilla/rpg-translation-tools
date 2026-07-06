@@ -212,6 +212,91 @@ else
 fi
 rm -f "$HOMO"
 
+NEXT=.claude/skills/rpg-translation/scripts/next_file.py
+
+# next_file.py exits 0/2/3/4, so tests capture rc=$? and compare numbers
+# instead of relying on plain if/else truthiness.
+next_case() { # next_case "label" expected_rc project_root
+  local label=$1 want=$2 dir=$3 rc=0
+  NEXT_OUT=$(python3 "$NEXT" "$dir" 2> /tmp/next-err.out) || rc=$?
+  if [ "$rc" -eq "$want" ]; then
+    note "ok: $label (exit $rc)"
+  else
+    fail "$label: expected exit $want, got $rc"
+    printf '%s\n' "$NEXT_OUT"
+    cat /tmp/next-err.out
+  fi
+}
+
+# 14. Happy path on the fixture project: picks the tracked pending file,
+# stdout is exactly one line, the source path.
+next_case "fixture project picks sample chapter" 0 tests/fixture
+if [ "$NEXT_OUT" = "tests/fixture/source/sample-chapter.md" ]; then
+  note "ok: stdout is exactly the picked source path"
+else
+  fail "unexpected stdout: $NEXT_OUT"
+fi
+
+# 15. Table order: first pending row wins.
+NDIR=$(mktemp -d)
+mkdir "$NDIR/source"
+touch "$NDIR/source/a.md" "$NDIR/source/b.md" "$NDIR/source/c.md"
+printf '| File | Status |\n|---|---|\n| a.md | pending |\n| b.md | pending |\n' > "$NDIR/PROGRESS.md"
+next_case "two pending rows" 0 "$NDIR"
+case "$NEXT_OUT" in
+  */a.md) note "ok: first pending row picked (a.md)" ;;
+  *) fail "expected a.md, got: $NEXT_OUT" ;;
+esac
+
+# 16. An in-progress row is resumed before any pending row, wherever it sits.
+printf '| File | Status |\n|---|---|\n| a.md | pending |\n| b.md | in progress |\n' > "$NDIR/PROGRESS.md"
+next_case "resume in-progress first" 0 "$NDIR"
+case "$NEXT_OUT" in
+  */b.md) note "ok: in-progress row resumed before earlier pending (b.md)" ;;
+  *) fail "expected b.md, got: $NEXT_OUT" ;;
+esac
+
+# 17. Status matching is trimmed, case-insensitive, and prefix-based
+# (real blocked statuses carry an em-dash suffix).
+printf '| File | Status |\n|---|---|\n| a.md | Complete |\n| b.md | blocked — awaiting 3 glossary terms (next harvest) |\n| c.md |   PENDING   |\n' > "$NDIR/PROGRESS.md"
+next_case "tolerant status matching" 0 "$NDIR"
+case "$NEXT_OUT" in
+  */c.md) note "ok: complete/blocked skipped, padded PENDING picked (c.md)" ;;
+  *) fail "expected c.md, got: $NEXT_OUT" ;;
+esac
+
+# 18. All complete: clean "nothing to do".
+printf '| File | Status |\n|---|---|\n| a.md | complete |\n| b.md | complete |\n' > "$NDIR/PROGRESS.md"
+next_case "all rows complete" 3 "$NDIR"
+
+# 19. Only blocked rows actionable: distinct exit, message says to harvest.
+printf '| File | Status |\n|---|---|\n| a.md | complete |\n| b.md | blocked — awaiting 3 glossary terms (next harvest) |\n' > "$NDIR/PROGRESS.md"
+next_case "blocked rows remain" 4 "$NDIR"
+if printf '%s' "$NEXT_OUT" | grep -q "harvest $NDIR" && printf '%s' "$NEXT_OUT" | grep -q "b.md"; then
+  note "ok: blocked report names the harvest command and the blocked file"
+else
+  fail "blocked report incomplete: $NEXT_OUT"
+fi
+
+# 20. Template placeholder row (empty cells) is not a file: nothing to do.
+printf '| File | Status |\n|------|--------|\n| | |\n' > "$NDIR/PROGRESS.md"
+next_case "empty template table" 3 "$NDIR"
+
+# 21. Error paths: missing PROGRESS.md; no File table; picked file not on disk.
+rm "$NDIR/PROGRESS.md"
+next_case "missing PROGRESS.md" 2 "$NDIR"
+printf 'no tables here\n' > "$NDIR/PROGRESS.md"
+next_case "no File/Status table" 2 "$NDIR"
+printf '| File | Status |\n|---|---|\n| ghost.md | pending |\n' > "$NDIR/PROGRESS.md"
+next_case "picked file absent from source/" 2 "$NDIR"
+if grep -q "ghost.md" /tmp/next-err.out; then
+  note "ok: absent-file error names the path"
+else
+  fail "absent-file error does not name the path:"
+  cat /tmp/next-err.out
+fi
+rm -rf "$NDIR"
+
 if [ "$fails" -eq 0 ]; then
   note "ALL TESTS PASSED"
 else

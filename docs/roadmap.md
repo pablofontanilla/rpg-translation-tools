@@ -63,8 +63,11 @@ The tool stays focused on **translating Markdown files to ease translating stati
       placeholders flagged. Becomes a second ship-gate next to the structure check, and
       doubles as the retroactive-consistency scanner for weakness #4 (run it over `output/`
       after any glossary addition). — landed 2026-07-05.
-- [ ] **3. Batch driver.** Reads `PROGRESS.md`, picks the next pending file, runs the
-      pipeline. This is the unit a cron/loop/headless invocation calls.
+- [x] **3. Batch driver.** Reads `PROGRESS.md`, picks the next pending file, runs the
+      pipeline. This is the unit a cron/loop/headless invocation calls. — landed 2026-07-06
+      as `next` mode (`/rpg-translation next projects/<slug>`, one file per invocation)
+      backed by `next_file.py` (exit contract: 0 = picked, 3 = nothing pending,
+      4 = only blocked — harvest needed, 2 = error).
 - [ ] **4. Fresh-context review as an option.** `review mode: in-session | subagent` in the
       skill. Cheap to implement; A/B it on already-translated BDP chapters to see which mode
       catches more seeded errors before making it the default.
@@ -83,7 +86,7 @@ decide what ships. Item #1 above is the only prerequisite for unattended runs.
 
 | Driver | How | Notes |
 |---|---|---|
-| Headless Claude Code | `claude -p "/rpg-translation projects/x/source/ch3.md"` from cron/shell | Uses existing subscription auth and the skill as-is |
+| Headless Claude Code | `claude -p "/rpg-translation next projects/x"` from cron/shell | Uses existing subscription auth and the skill as-is |
 | `/loop` in-session | Self-paced "translate next pending file" loop in one long session | Simplest; machine must stay on |
 | `/schedule` cloud agents | Cron-style scheduled runs | Fires without the local machine on |
 
@@ -109,5 +112,6 @@ caching absorbs most of the repeated ~500-term glossary reads within a run.
 
 ## Next step
 
-Implement #1 (harvest mode) + #2 (`check_glossary.py`). Together they convert the pipeline
-from "supervised tool" to "automatable tool" without touching what already works.
+With #1–#3 landed the unattended loop is complete: harvest once, then any driver calls
+`/rpg-translation next projects/<slug>` until nothing is pending. Next up is #4
+(fresh-context review), which is an A/B experiment before it becomes a default.

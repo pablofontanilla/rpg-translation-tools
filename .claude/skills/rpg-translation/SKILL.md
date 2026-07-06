@@ -1,6 +1,6 @@
 ---
 name: rpg-translation
-description: "Glossary-driven pipeline for translating RPG tabletop SRD Markdown files. Terminology is proposed and user-approved BEFORE translating; structure is verified deterministically by script; semantic review and revision happen in-session — all with Jekyll/Markdown structure preserved exactly. Use when translating any RPG rulebook or SRD .md file with a project GLOSSARY.md. Triggers on: 'translate [filename]', 'translate this file', 'run rpg-translation', 'harvest terminology', 'run a glossary harvest', or any request to translate a game rules Markdown file using the project glossary pipeline."
+description: "Glossary-driven pipeline for translating RPG tabletop SRD Markdown files. Terminology is proposed and user-approved BEFORE translating; structure is verified deterministically by script; semantic review and revision happen in-session — all with Jekyll/Markdown structure preserved exactly. Use when translating any RPG rulebook or SRD .md file with a project GLOSSARY.md. Triggers on: 'translate [filename]', 'translate this file', 'run rpg-translation', 'harvest terminology', 'run a glossary harvest', 'translate the next pending file', '/rpg-translation next', 'batch translate', or any request to translate a game rules Markdown file using the project glossary pipeline."
 ---
 
 # RPG Translation — Glossary-First Pipeline
@@ -44,6 +44,8 @@ Unattended runs never stop to ask anything: missing terms are carried as
 `[MISSING: term]` placeholders and, if any survive to delivery, the file ends in
 **blocked delivery** (Phase 5) instead of shipping. Run Harvest Mode first so the
 glossary is already complete.
+
+Batch drivers don't name a file at all — Next Mode (below) picks it from `PROGRESS.md`.
 
 Paths the Lead derives from it:
 
@@ -101,6 +103,30 @@ files — a harvest is how they get unblocked). The user may instead name explic
 6. After a harvest, per-file translation runs are expected to be stop-free end to end;
    genuinely new late discoveries still use `[MISSING: term]` and queue for the next
    harvest.
+
+## Next Mode (batch driver — one file per invocation)
+
+Next mode translates the next actionable file from `PROGRESS.md` without the caller
+naming it — the unit a `claude -p`, `/loop`, or scheduled run invokes. Invocation:
+
+```
+/rpg-translation next projects/<slug>
+```
+
+1. Run `python3 .claude/skills/rpg-translation/scripts/next_file.py projects/<slug>`
+   and branch on its exit code:
+   - **0** — stdout is the source path. Run the full pipeline on it exactly as if
+     invoked `/rpg-translation <path> unattended`; every unattended rule (no stops,
+     `[MISSING:]` placeholders, blocked delivery) applies unchanged.
+   - **3** — nothing pending or in progress: report that all files are done and end.
+   - **4** — only blocked files remain: relay the script's message and end. Harvest
+     is interactive; it cannot be run from here.
+   - **2** — relay the script's error verbatim and end.
+2. The script's pick is authoritative — never choose a file by reading `PROGRESS.md`
+   yourself. Translate exactly **one** file per invocation; pacing across files belongs
+   to the outer driver (cron interval, `/loop` cadence, `/schedule`).
+3. Next mode only reads `PROGRESS.md`; Phase 5 and blocked delivery remain its sole
+   writers, which is what makes repeated invocations converge on "nothing to do".
 
 ---
 
