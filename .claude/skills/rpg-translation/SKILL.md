@@ -1,6 +1,6 @@
 ---
 name: rpg-translation
-description: "Glossary-driven pipeline for translating RPG tabletop SRD Markdown files. Terminology is proposed and user-approved BEFORE translating; structure is verified deterministically by script; semantic review and revision happen in-session — all with Jekyll/Markdown structure preserved exactly. Use when translating any RPG rulebook or SRD .md file with a project GLOSSARY.md. Triggers on: 'translate [filename]', 'translate this file', 'run rpg-translation', 'harvest terminology', 'run a glossary harvest', 'translate the next pending file', '/rpg-translation next', 'batch translate', or any request to translate a game rules Markdown file using the project glossary pipeline."
+description: "Glossary-driven pipeline for translating RPG tabletop SRD Markdown files. Terminology is proposed and user-approved BEFORE translating; structure is verified deterministically by script; semantic review runs in-session by default (or via a fresh-context subagent with review=subagent) and revision always happens in-session — all with Jekyll/Markdown structure preserved exactly. Use when translating any RPG rulebook or SRD .md file with a project GLOSSARY.md. Triggers on: 'translate [filename]', 'translate this file', 'run rpg-translation', 'harvest terminology', 'run a glossary harvest', 'translate the next pending file', '/rpg-translation next', 'batch translate', 'fresh-context review', 'review=subagent', or any request to translate a game rules Markdown file using the project glossary pipeline."
 ---
 
 # RPG Translation — Glossary-First Pipeline
@@ -10,9 +10,14 @@ language, using the project's GLOSSARY.md as the single source of truth for term
 Produces a reviewed, glossary-compliant translated Markdown file that mirrors the source
 structure exactly.
 
-The pipeline runs **in this session** — you (the Lead) perform every phase yourself. The
-one optional use of subagents is parallel chunk translation for long files (see Phase 2);
-review never delegates, because review quality depends on the session's accumulated context.
+The pipeline runs **in this session** — you (the Lead) perform every phase yourself. Subagents
+have two optional uses: parallel chunk translation for long files (see Phase 2), and — only
+when the invocation sets `review=subagent` — a single fresh-context reviewer for Phase 3 (see
+below). By default, review stays in-session: the session's accumulated context optimises for
+glossary consistency. A fresh-context subagent trades that away to optimise for catching
+fabrication and omission, since a model is systematically worse at catching its own errors
+inside the context that produced them. Revision (Phase 4) always runs in-session, regardless
+of review mode.
 
 All language-specific rules (register, punctuation norms, gendered-language scheme, banned
 forms, term-detection criteria) live in the project's `translation-rules.md` — the skill
@@ -44,6 +49,17 @@ Unattended runs never stop to ask anything: missing terms are carried as
 `[MISSING: term]` placeholders and, if any survive to delivery, the file ends in
 **blocked delivery** (Phase 5) instead of shipping. Run Harvest Mode first so the
 glossary is already complete.
+
+By default, Phase 3 review runs in-session. Append `review=subagent` — position-independent,
+parsed the same way as `unattended` — to dispatch a single fresh-context subagent for the
+Phase 3 pass instead (see Phase 3: Subagent review). `review=in-session` is also accepted and
+is equivalent to the default. The keyword works in unattended runs too — a subagent review
+needs no user:
+
+```
+/rpg-translation projects/bdp/source/combat.md review=subagent
+/rpg-translation projects/bdp/source/combat.md unattended review=subagent
+```
 
 Batch drivers don't name a file at all — Next Mode (below) picks it from `PROGRESS.md`.
 
@@ -117,7 +133,9 @@ naming it — the unit a `claude -p`, `/loop`, or scheduled run invokes. Invocat
    and branch on its exit code:
    - **0** — stdout is the source path. Run the full pipeline on it exactly as if
      invoked `/rpg-translation <path> unattended`; every unattended rule (no stops,
-     `[MISSING:]` placeholders, blocked delivery) applies unchanged.
+     `[MISSING:]` placeholders, blocked delivery) applies unchanged. If the next-mode
+     invocation itself included `review=subagent`, forward that keyword unchanged to
+     this per-file run.
    - **3** — nothing pending or in progress: report that all files are done and end.
    - **4** — only blocked files remain: relay the script's message and end. Harvest
      is interactive; it cannot be run from here.
@@ -209,7 +227,8 @@ verbatim: the chunk's source text, ALL approved glossary entries, the register r
 gender assignment from `translation-rules.md`, the structure-preservation rules (or the
 content of `references/markdown-preservation.md`), and the `[MISSING: term]` rule. Each
 subagent returns only its translated chunk; the Lead reassembles and remains responsible
-for everything else. Review (Phase 3) is never delegated.
+for everything else. Review (Phase 3) has its own, separate delegation option — see
+Phase 3: Subagent review.
 
 ### Structure check (mandatory)
 
@@ -242,7 +261,7 @@ and add the marker to the entry's Usage Notes on approval; in an unattended run,
 an exemption proposal to the workspace `proposals.md` (it queues for the next harvest)
 and expect blocked delivery (Phase 5). Never add the marker without approval.
 
-## Phase 3: Review (in-session, semantic)
+## Phase 3: Review
 
 Structure is already verified by script — spend the review entirely on what only judgement
 can catch. Work in this priority order:
@@ -291,6 +310,33 @@ the user for a mini-approval before revising, then add approved entries to GLOSS
 Unattended run: no mini-approval — save the proposals to the workspace `proposals.md`
 (they queue for the next harvest), leave the placeholders in place, and expect blocked
 delivery in Phase 5.
+
+### Subagent review
+
+When the invocation set `review=subagent`, the Lead does NOT perform the pass above itself.
+Instead it dispatches **one** fresh-context subagent whose prompt contains, verbatim:
+
+- the full source text,
+- the full translation (`first-pass.md`),
+- ALL approved glossary entries,
+- the register rules and the file's gender assignment from `translation-rules.md`,
+- the priority-order checklist above (severity levels) and the `review-feedback.md` output
+  format,
+- the `[WARN]` lines from the Phase 2 glossary-check run — the subagent recommends
+  fix/dismiss per line,
+- an explicit instruction that it is reviewing someone else's translation and must flag,
+  not fix: feedback only.
+
+The subagent returns the `review-feedback.md` content; the Lead saves it to the workspace
+unchanged.
+
+**Lead verification duty:** before applying fixes in Phase 4, re-read the location of every
+*critical* finding and confirm it against the source — a fresh-context reviewer can
+hallucinate findings too. Findings that don't survive verification are struck from
+`review-feedback.md` with a one-line note, not silently dropped.
+
+**What never delegates, in either mode:** late-discovery proposal drafting and
+mini-approvals, glossary edits, Phase 4 revision, both checker re-runs, delivery.
 
 ## Phase 4: Revision + Re-verify
 
