@@ -68,9 +68,11 @@ The tool stays focused on **translating Markdown files to ease translating stati
       as `next` mode (`/rpg-translation next projects/<slug>`, one file per invocation)
       backed by `next_file.py` (exit contract: 0 = picked, 3 = nothing pending,
       4 = only blocked — harvest needed, 2 = error).
-- [ ] **4. Fresh-context review as an option.** `review mode: in-session | subagent` in the
+- [x] **4. Fresh-context review as an option.** `review mode: in-session | subagent` in the
       skill. Cheap to implement; A/B it on already-translated BDP chapters to see which mode
-      catches more seeded errors before making it the default.
+      catches more seeded errors before making it the default. — option landed 2026-07-06;
+      default unchanged pending the A/B protocol run, see
+      `docs/research/review-mode-ab-protocol.md`.
 - [ ] **5. (Later) Diff-aware retranslation.** Detect changed sections upstream (git diff of
       the source repo), retranslate only affected chunks, re-run both checkers on the
       reassembled file.
@@ -113,5 +115,7 @@ caching absorbs most of the repeated ~500-term glossary reads within a run.
 ## Next step
 
 With #1–#3 landed the unattended loop is complete: harvest once, then any driver calls
-`/rpg-translation next projects/<slug>` until nothing is pending. Next up is #4
-(fresh-context review), which is an A/B experiment before it becomes a default.
+`/rpg-translation next projects/<slug>` until nothing is pending. #4's `review=subagent`
+option has landed; running the A/B protocol in `docs/research/review-mode-ab-protocol.md`
+against the BDP corpus (once cloned) is next, followed by #5 (diff-aware retranslation)
+if the default stays unchanged.
